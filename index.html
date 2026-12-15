@@ -1,63 +1,622 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/bio.jpg"/><link rel="stylesheet" href="/_next/static/css/5ee6c7bb1b964c9b.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-c91f45863e57a8cf.js"/><script src="/_next/static/chunks/4bd1b696-0f7c9f1cb2b8ccb7.js" async=""></script><script src="/_next/static/chunks/684-4ee0729813f6ff6f.js" async=""></script><script src="/_next/static/chunks/main-app-9376919d837d266f.js" async=""></script><script src="/_next/static/chunks/825-bed67507c86aac57.js" async=""></script><script src="/_next/static/chunks/455-586286605bb2fe64.js" async=""></script><script src="/_next/static/chunks/app/layout-0f0262268fccdaef.js" async=""></script><script src="/_next/static/chunks/907-2cd7e1d0c959c85b.js" async=""></script><script src="/_next/static/chunks/95-4bd0087635c73904.js" async=""></script><script src="/_next/static/chunks/app/page-a01a6f3074bd3fe0.js" async=""></script><link rel="icon" href="/web-logo.svg" type="image/svg+xml"/><link rel="dns-prefetch" href="https://jialeliu.com"/><link rel="preconnect" href="https://jialeliu.com" crossorigin=""/><link rel="preload" as="font" type="font/woff2" href="https://jialeliu.com/fonts/georgiab.woff2" crossorigin=""/><script>
-              try {
-                const theme = localStorage.getItem('theme-storage');
-                const parsed = theme ? JSON.parse(theme) : null;
-                const setting = parsed?.state?.theme || 'system';
-                const prefersDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
-                var root = document.documentElement;
-                root.classList.add(effective);
-                root.setAttribute('data-theme', effective);
-              } catch (e) {
-                var root = document.documentElement;
-                root.classList.add('light');
-                root.setAttribute('data-theme', 'light');
-              }
-            </script><script>
-    try {
-      const cfg = {"enabled":true,"locales":["zh","en"],"defaultLocale":"en","mode":"auto","fixedLocale":"en","persist":true,"switcher":true,"labels":{"zh":"中文","en":"English"}};
-      const storageKey = 'locale-storage';
-      const normalize = (value) => typeof value === 'string' ? value.trim().replace('_', '-').toLowerCase() : '';
-      const matchLocale = (candidate) => {
-        const normalized = normalize(candidate);
-        if (!normalized) return null;
-        if (cfg.locales.includes(normalized)) return normalized;
-        const language = normalized.split('-')[0];
-        if (cfg.locales.includes(language)) return language;
-        return null;
-      };
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Runze Jiang | 姜润泽</title>
+  <meta name="author" content="Runze Jiang">
+  <meta name="description" content="Runze Jiang is a master’s student at Peking University studying knowledge mechanisms, context and memory in large language models, and enterprise agents.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Runze Jiang | 姜润泽">
+  <meta property="og:description" content="Runze Jiang is a master’s student at Peking University studying knowledge mechanisms, context and memory in large language models, and enterprise agents.">
+  <meta property="og:url" content="https://keith-jiang.github.io/">
+  <meta property="og:image" content="https://keith-jiang.github.io/bio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1082">
+  <meta property="og:image:alt" content="Runze Jiang’s avatar">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Runze Jiang | 姜润泽">
+  <meta name="twitter:description" content="Runze Jiang is a master’s student at Peking University studying knowledge mechanisms, context and memory in large language models, and enterprise agents.">
+  <meta name="twitter:image" content="https://keith-jiang.github.io/bio.jpg">
+  <meta name="twitter:image:alt" content="Runze Jiang’s avatar">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/planet.svg">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261215-15">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('runze-theme') || 'light'; } catch (_) {}
+  </script>
+</head>
+<body>
+  <canvas id="constellation-sky" aria-hidden="true"></canvas>
+  <script defer src="assets/constellations.js?v=20261215-9"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Runze Jiang — home"><canvas width="108" height="108" aria-hidden="true"></canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location">About</a>
+      <a href="#publications-heading">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects-heading">Projects</a>
+      <a href="#blogs">Blogs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </header>
 
-      let resolved = null;
+  <section id="about" class="profile" aria-labelledby="profile-name">
+    <aside>
+      <div class="portrait-frame">
+        <img src="bio.jpg" alt="Runze Jiang">
+        <nav class="portrait-dock" aria-label="Contact and profiles">
+          <a aria-label="Copy email" data-hint="Copy email" href="mailto:keith.jiang10@gmail.com" id="email-copy" class="email-link" title="Click to copy email">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg></a>
+          <a aria-label="CV" data-hint="CV" href="cv/" aria-haspopup="dialog" aria-controls="pdfModal">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M8 13h8"></path>
+              <path d="M8 17h5"></path>
+            </svg></a>
+          <button type="button" aria-label="X / Twitter" aria-disabled="true" aria-description="Coming soon" data-hint="X / Twitter · Coming soon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.9 2.5h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9L1.6 2.5h7l4.8 6.4 5.5-6.4Zm-1.2 18h1.9L7.6 4.4h-2l12.1 16.1Z"/>
+            </svg>
+          </button>
+          <button type="button" aria-label="RedNote" aria-disabled="true" aria-description="Coming soon" data-hint="RedNote · Coming soon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 6h1.2l1.4-2.1A2 2 0 0 1 10.3 3h3.4a2 2 0 0 1 1.7.9L16.8 6H18a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/>
+              <path fill="currentColor" stroke="none" d="M12 17.6c-1.2-1-5-3.4-5-6a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7c0 2.6-3.8 5-5 6Z"/>
+            </svg>
+          </button>
+          <button type="button" aria-label="Google Scholar" aria-disabled="true" aria-description="Coming soon" data-hint="Google Scholar · Coming soon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
+              <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
+            </svg>
+          </button>
+          <a aria-label="GitHub" data-hint="GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/keith-Jiang">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+            </svg></a>
+        </nav>
+      </div>
+      <div class="profile-meta">
+        <a href="mailto:keith.jiang10@gmail.com">keith.jiang10@gmail.com</a>
+      </div>
+    </aside>
+    <div class="biography">
+      <div class="profile-names">
+        <h1 id="profile-name">Runze Jiang</h1>
+        <button type="button" id="astronaut-btn" title="点击复制简介" aria-label="姜润泽，点击复制简介">姜润泽 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
+      </div>
+      <p>
+        I am a master’s student at the School of Mathematical Sciences,
+        <a href="https://www.pku.edu.cn/"><img src="pku-logo.png" alt=""> Peking University</a>,
+        advised by <a href="http://im.pku.edu.cn/szll/xxzzyxxsjyjs/hwb/index.htm">Prof. Wenbin Huang</a>.
+        I received my BSc in Mathematics and Applied Mathematics from the School of Mathematical Sciences,
+        <a href="https://www.dlut.edu.cn/"><img src="dut-logo.png" alt=""> Dalian University of Technology</a>.
+      </p>
+      <p>
+        My research focuses on LLM knowledge mechanisms, context and memory in LLMs, and enterprise agents.
+        If you’re interested in these topics, please feel free to <a href="mailto:keith.jiang10@gmail.com">email me</a> to discuss ideas or explore a collaboration.
+      </p>
+      <p>
+        Beyond research, I’m a huge fan of basketball, fitness, and singing.
+        I’m always happy to make new friends and share experiences, both in research and in everyday life!
+      </p>
+    </div>
+  </section>
 
-      if (cfg.persist) {
-        resolved = matchLocale(localStorage.getItem(storageKey));
-      }
+  <main id="academic-content">
+    <section id="news" class="reading-section">
+      <div class="section-line">
+        <h2>News</h2>
+        <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
+      </div>
+      <ul class="updates">
+        <li class="news-entry">
+          <time class="news-date-badge" datetime="2026-12">Dec. 2026</time>
+          <span>One paper accepted by <a class="news-highlight" href="https://arxiv.org/abs/2606.10298" target="_blank" rel="noopener noreferrer" title="Read the paper on conflict-aware decoding">AAAI 2027</a>,
+            <span class="news-label">congrats to all co-authors!</span>
+            <span class="news-label">See you in <img src="images/icon/news-ca.svg" alt="Canada" width="18" height="14"> Montréal.</span></span>
+        </li>
+        <li class="news-entry">
+          <time class="news-date-badge" datetime="2026-04">Apr. 2026</time>
+          <span>One paper accepted by <a class="news-highlight" href="https://aclanthology.org/2026.acl-long.1129/" target="_blank" rel="noopener noreferrer" title="Read Lingua-Graph">ACL 2026</a>,
+            <span class="news-label">congrats to all co-authors!</span></span>
+        </li>
+        <li class="news-entry">
+          <time class="news-date-badge" datetime="2025-09">Sep. 2025</time>
+          <span>Started my master’s in Data Science at the School of Mathematical Sciences, <span class="news-highlight"><img src="pku-logo.png" alt="" width="16" height="16"> Peking University</span>.</span>
+        </li>
+        <li class="news-entry">
+          <time class="news-date-badge" datetime="2025-06">Jun. 2025</time>
+          <span>Earned my BSc in Mathematics and Applied Mathematics from <span class="news-highlight"><img src="dut-logo.png" alt="" width="16" height="16"> Dalian University of Technology</span>.</span>
+        </li>
+      </ul>
+      <dialog id="news-archive" aria-labelledby="news-archive-title">
+        <div class="archive-panel">
+          <header>
+            <h2 id="news-archive-title">All news</h2>
+            <button type="button" aria-label="Close all news" autofocus>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </header>
+          <ul class="updates" tabindex="0" aria-label="News archive"></ul>
+        </div>
+      </dialog>
+      <script>
+        (() => {
+          const list = document.querySelector('#news > .updates');
+          const archive = document.getElementById('news-archive');
+          const fullList = archive.querySelector('.updates');
+          const month = item => item.querySelector('time')?.dateTime || '';
+          const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
+          list.replaceChildren(...entries);
+          document.getElementById('all-news').addEventListener('click', () => {
+            fullList.replaceChildren(...entries.map(item => item.cloneNode(true)));
+            archive.showModal();
+            fullList.scrollTop = 0;
+          });
+          archive.querySelector('button').addEventListener('click', () => archive.close());
+          archive.addEventListener('click', event => {
+            if (event.target === archive) archive.close();
+          });
+        })();
+      </script>
+    </section>
 
-      if (!resolved) {
-        if (cfg.mode === 'fixed') {
-          resolved = cfg.fixedLocale;
-        } else {
-          resolved = matchLocale(navigator.language);
+    <section class="reading-section" id="research-heading" aria-labelledby="publications-heading">
+      <div class="section-line">
+        <h2 id="publications-heading">Publications</h2>
+        <a href="publications/">All publications ↗</a>
+      </div>
+      <ul class="paper-key" aria-label="Publication symbols">
+        <li><svg viewBox="0 0 24 24" role="img" aria-label="*"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Corresponding author</li>
+        <li><svg viewBox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"/></svg>First author</li>
+      </ul>
+      <style>
+        .publications-table tr[data-tags] > td:last-child > p {margin:6px 0 0}
+        .toast-message {
+          position: fixed;
+          top: var(--toast-y, 20px);
+          left: var(--toast-x, 50%);
+          transform: translate(-50%, -120%);
+          background: rgba(255, 255, 255, 0.8);
+          color: #333;
+          padding: 8px 16px;
+          border-radius: 20px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          z-index: 2000;
+          opacity: 0;
+          transition: all 0.3s ease;
+          pointer-events: none;
+          border: 1px solid rgba(0,0,0,0.05);
         }
-      }
+        .toast-message.show {
+          opacity: 1;
+          transform: translate(-50%, -135%);
+        }
+      </style>
+      <div class="tag-filter" id="tagFilter" role="group" aria-label="Filter publications" aria-controls="publications">
+        <button class="tag-btn active" data-tag="all">All</button>
+        <button class="tag-btn" data-tag="knowledge">Knowledge</button>
+        <button class="tag-btn" data-tag="context">Context</button>
+        <button class="tag-btn" data-tag="structure">Analytic NLP</button>
+        <button class="tag-btn" data-tag="agents">Agents</button>
+      </div>
+      <script>
 
-      if (!resolved) {
-        resolved = cfg.defaultLocale;
-      }
+        function copyText(text, event) {
+          const showToast = () => {
+            const toast = document.getElementById('toast');
+            if (event) {
+              const margin = 12;
+              const x = Math.min(Math.max(event.clientX, margin), window.innerWidth - margin);
+              const y = Math.min(Math.max(event.clientY, 48), window.innerHeight - margin);
+              toast.style.setProperty('--toast-x', x + 'px');
+              toast.style.setProperty('--toast-y', y + 'px');
+            }
+            toast.classList.add('show');
+            setTimeout(() => {
+              toast.classList.remove('show');
+            }, 2000);
+          };
 
-      const root = document.documentElement;
-      root.lang = resolved;
-      root.setAttribute('data-locale', resolved);
+          navigator.clipboard.writeText(text).then(function() {
+            showToast();
+          }).catch(function(err) {
+            console.error('无法复制: ', err);
+            // 降级方案
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+              document.execCommand('copy');
+              showToast();
+            } catch (err) {
+              console.error('降级复制失败: ', err);
+            }
+            document.body.removeChild(textArea);
+          });
+        }
 
-      if (cfg.persist) {
-        localStorage.setItem(storageKey, resolved);
-      }
-    } catch (e) {
-      const root = document.documentElement;
-      root.lang = 'en';
-      root.setAttribute('data-locale', 'en');
-    }
-  </script><title>Runze Jiang</title><meta name="description" content="master student at the Peking University."/><meta name="author" content="Runze Jiang"/><meta name="keywords" content="Runze Jiang,PhD,Research,Peking University"/><meta name="creator" content="Runze Jiang"/><meta name="publisher" content="Runze Jiang"/><meta property="og:title" content="Runze Jiang"/><meta property="og:description" content="master student at the Peking University."/><meta property="og:site_name" content="Runze Jiang&#x27;s Academic Website"/><meta property="og:locale" content="en_US"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content="Runze Jiang"/><meta name="twitter:description" content="master student at the Peking University."/><link rel="icon" href="/web-logo.svg"/><script>document.querySelectorAll('body link[rel="icon"], body link[rel="apple-touch-icon"]').forEach(el => document.head.appendChild(el))</script><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body class="font-sans antialiased"><div style="visibility:hidden"><nav class="fixed top-0 left-0 right-0 z-50" data-headlessui-state=""><div class="transition-all duration-300 ease-out bg-transparent" style="transform:translateY(-100px)"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16 lg:h-20"><div class="flex-shrink-0" tabindex="0"><a class="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200" href="/">Runze Jiang</a></div><div class="hidden lg:block"><div class="ml-10 flex items-center space-x-3"><div class="relative flex items-baseline space-x-1"><a data-nav-href="/" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-primary" href="/">Homepage</a><a data-nav-href="/publications" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-neutral-600" href="/publications/">Publications</a><a data-nav-href="/projects" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-neutral-600" href="/projects/">Projects</a><a data-nav-href="/experiences" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-neutral-600" href="/experiences/">Experiences</a><a data-nav-href="/blogs" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-neutral-600" href="/blogs/">Blogs</a><a data-nav-href="/cv" class="relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 text-neutral-600" href="/cv/">CV</a></div><div class="flex items-center justify-center w-14 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800"><div class="w-6 h-4 rounded bg-neutral-300 animate-pulse"></div></div><div class="flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800"><div class="w-4 h-4 rounded-full bg-neutral-300 animate-pulse"></div></div></div></div><div class="lg:hidden flex items-center space-x-2"><div class="flex items-center justify-center w-14 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800"><div class="w-6 h-4 rounded bg-neutral-300 animate-pulse"></div></div><div class="flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800"><div class="w-4 h-4 rounded-full bg-neutral-300 animate-pulse"></div></div><button class="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200" id="headlessui-disclosure-button-«R7pdb»" type="button" aria-expanded="false" data-headlessui-state=""><span class="sr-only">Open main menu</span><div><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg></div></button></div></div></div></div></nav><main class="min-h-screen pt-16 lg:pt-20"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen"><div class="grid grid-cols-1 lg:grid-cols-3 gap-12"><div class="lg:col-span-1"><div class="sticky top-8" style="opacity:0;transform:translateY(20px)"><div class="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"><img alt="Runze Jiang" width="256" height="256" decoding="async" data-nimg="1" class="w-full h-full object-cover object-[32%_center]" style="color:transparent" src="/bio.jpg"/></div><div class="text-center mb-6"><h1 class="text-3xl font-serif font-bold text-primary mb-2">Runze Jiang</h1><p class="text-lg text-accent font-medium mb-1">Master Student</p><p class="text-neutral-600 mb-2">Peking University</p></div><div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6 relative px-2"><div class="relative"><button class="p-2 sm:p-2 transition-colors duration-200 text-neutral-600 dark:text-neutral-400 hover:text-accent" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"></path></svg></button></div><div class="relative"><button class="p-2 sm:p-2 transition-colors duration-200 text-neutral-600 dark:text-neutral-400 hover:text-accent" aria-label="Location"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"></path></svg></button></div><a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200" aria-label="Google Scholar"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"></path></svg></a><a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200" aria-label="ORCID"><svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a href="https://github.com/keith-Jiang" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-5 w-5" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin h-5 w-5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a></div><div class="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]"><h3 class="font-semibold text-primary mb-3">Research Interests</h3><div class="space-y-2 text-sm text-neutral-700 dark:text-neutral-500"><div>LLM Knowledge Mechanisms</div><div>Context and Memory in LLMs</div><div>Enterprise Agents</div></div></div><div class="flex justify-center"><div class="relative"><button class="flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"></path></svg><span>Like</span></button></div></div></div></div><div class="lg:col-span-2 space-y-8"><section id="about" class="scroll-mt-24 space-y-8"><section style="opacity:0;transform:translateY(20px)"><h2 class="text-2xl font-serif font-bold text-primary mb-4">About Me</h2><div class="text-neutral-700 dark:text-neutral-600 leading-relaxed"><p class="mb-4 last:mb-0">I am a Master&#x27;s student at the School of Mathematical Sciences, <a href="https://www.pku.edu.cn/" node="[object Object]" target="_blank" rel="noopener noreferrer" class="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm">Peking University</a>, advised by <a href="http://im.pku.edu.cn/szll/xxzzyxxsjyjs/hwb/index.htm" node="[object Object]" target="_blank" rel="noopener noreferrer" class="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm">Prof. Wenbin Huang</a>.</p>
-<p class="mb-4 last:mb-0">Prior to this, I obtained a BSc degree in Mathematics and Applied Mathematics from the School of Mathematical Sciences, <a href="https://www.dlut.edu.cn/" node="[object Object]" target="_blank" rel="noopener noreferrer" class="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm">Dalian University of Technology</a>.</p>
-<p class="mb-4 last:mb-0">My current research focuses on <strong class="font-semibold text-primary">LLM Knowledge Mechanisms</strong> and <strong class="font-semibold text-primary">LLM Agents</strong>. If you are interested in these areas, please feel free to reach out for discussion or collaboration via my student email.</p>
-<p class="mb-4 last:mb-0">Beyond my research, I am a huge fan of basketball, fitness, and singing. I am always open to making new friends and sharing experiences, whether in academic research or life hobbies!</p></div></section><section style="opacity:0;transform:translateY(20px)"><div class="flex items-center justify-between mb-4"><h2 class="text-2xl font-serif font-bold text-primary">Selected Publications</h2><a class="text-accent hover:text-accent-dark text-sm font-medium" href="/publications/">View All<!-- --> →</a></div><div class="border-t border-neutral-200 dark:border-neutral-800"><article class="py-5 border-b border-neutral-200 dark:border-neutral-800"><div class="flex items-start justify-between gap-4"><div class="min-w-0"><h3 class="font-serif text-lg font-semibold text-primary leading-snug mb-2"><a href="https://arxiv.org/abs/2606.10298" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs</a></h3><p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2"><span><span class="font-semibold text-accent ">Runze Jiang</span>, </span><span><span class=" ">Taiqiang Wu</span>, </span><span><span class=" ">Yan Wang</span>, </span><span><span class=" ">Bingyu Zhu</span>, </span><span><span class=" ">Longtao Huang</span></span></p><p class="mb-2 text-xs leading-6 text-neutral-500 font-mono"><span class="mr-2 inline-flex items-center rounded-full bg-accent/10 px-2.5 py-1 align-middle font-mono text-[11px] font-medium leading-none text-accent">Preprint</span><span class="align-middle">arXiv:2606.10298</span></p></div></div></article><article class="py-5 border-b border-neutral-200 dark:border-neutral-800"><div class="flex items-start justify-between gap-4"><div class="min-w-0"><h3 class="font-serif text-lg font-semibold text-primary leading-snug mb-2"><a href="https://aclanthology.org/2026.acl-long.1129/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing</a></h3><p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2"><span><span class=" ">Mingming Sun</span>, </span><span><span class="font-semibold text-accent ">Runze Jiang</span>, </span><span><span class=" ">Zhu Zhangchenxi</span>, </span><span><span class=" ">Minlong Peng</span>, </span><span><span class=" ">Yunfeng Cai</span></span></p><p class="mb-2 text-xs leading-6 text-neutral-500 font-mono"><span class="mr-2 inline-flex items-center rounded-full bg-accent/10 px-2.5 py-1 align-middle font-mono text-[11px] font-medium leading-none text-accent">ACL 2026</span><span class="align-middle">Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) 2026</span></p></div></div></article><article class="py-5 border-b border-neutral-200 dark:border-neutral-800"><div class="flex items-start justify-between gap-4"><div class="min-w-0"><h3 class="font-serif text-lg font-semibold text-primary leading-snug mb-2"><a href="https://www.preprints.org/manuscript/202612.0462/v1" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</a></h3><p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2"><span><span class=" ">Xuekun Zhang</span>, </span><span><span class=" ">Yu Mi</span>, </span><span><span class=" ">Yan Wang</span>, </span><span><span class=" ">Yuzhou Chen</span>, </span><span><span class=" ">Yifan Zhu</span>, </span><span><span class=" ">Zhixuan Chu</span>, </span><span><span class="font-semibold text-accent ">Runze Jiang</span>, </span><span><span class=" ">Yichen Sun</span>, </span><span><span class=" ">Qirui Liu</span>, </span><span><span class=" ">Licheng Pan</span>, </span><span><span class=" ">Han Zheng</span>, </span><span><span class=" ">Boxuan Wang</span>, </span><span><span class=" ">Yabo Chen</span>, </span><span><span class=" ">Long Ma</span>, </span><span><span class=" ">Cheng Deng</span>, </span><span><span class=" ">Zhizhi Peng</span>, </span><span><span class=" ">Shuaike Dong</span>, </span><span><span class=" ">Liu Yang</span>, </span><span><span class=" ">Zhujun Xue</span>, </span><span><span class=" ">Boran Jin</span>, </span><span><span class=" ">Zhen Wang</span>, </span><span><span class=" ">Yitong Yang</span>, </span><span><span class=" ">Zhen Bi</span>, </span><span><span class=" ">Dongyuan Li</span>, </span><span><span class=" ">Bingyu Zhu</span>, </span><span><span class=" ">Longtao Huang</span>, </span><span><span class=" ">Kui Ren</span></span></p><p class="mb-2 text-xs leading-6 text-neutral-500 font-mono"><span class="mr-2 inline-flex items-center rounded-full bg-accent/10 px-2.5 py-1 align-middle font-mono text-[11px] font-medium leading-none text-accent">Preprint</span><span class="align-middle">Preprints 2026</span></p></div></div></article></div></section><section style="opacity:0;transform:translateY(20px)"><div class="flex items-center justify-between mb-4"><h2 class="text-2xl font-serif font-bold text-primary">Selected Projects</h2><a class="text-accent hover:text-accent-dark text-sm font-medium" href="/projects/">View All<!-- --> →</a></div><div class="border-t border-neutral-200 dark:border-neutral-800"><article class="py-5 border-b border-neutral-200 dark:border-neutral-800"><a href="https://github.com/ANative-Lab/EvoAgentX" target="_blank" rel="noopener noreferrer" class="group block"><h3 class="font-serif text-lg font-semibold text-primary leading-snug mb-2 group-hover:text-accent transition-colors">EvoAgentX</h3><p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2">Self-Evolving Multi-Agent Framework</p><div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500 font-mono"><span>GitHub</span><span class="inline-flex items-center gap-1 text-xs font-mono text-neutral-500" aria-label="3449 GitHub stars"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-4 w-4 text-accent"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"></path></svg>3.4K</span><span>· <!-- -->2025.9 - 2026.1</span></div></a></article></div></section><section><div class="flex items-center justify-between mb-4"><h2 class="text-2xl font-serif font-bold text-primary">Selected Blogs</h2><a class="text-accent hover:text-accent-dark text-sm font-medium" href="/blogs/">View all<!-- --> →</a></div><div class="border-t border-neutral-200 dark:border-neutral-800"><a class="group block py-5 border-b border-neutral-200 dark:border-neutral-800" href="/blogs/bm25-sparse-retrieval/"><div class="flex items-start justify-between gap-4"><div class="min-w-0"><p class="font-mono text-[11px] text-accent mb-2">RAG systems</p><h3 class="font-serif text-lg font-semibold text-primary leading-snug group-hover:text-accent transition-colors mb-2">Lesson 01: BM25 Sparse Retrieval</h3><p class="text-xs text-neutral-500 font-mono">2026-11-21<!-- --> · 30 min</p></div></div></a></div></section><section style="opacity:0;transform:translateY(20px)"><h2 class="text-2xl font-serif font-bold text-primary mb-4">News</h2><div class="space-y-3"><div class="flex items-start space-x-3"><span class="text-xs text-neutral-500 mt-1 w-16 flex-shrink-0">2025-09</span><p class="text-sm text-neutral-700">Started my Master&#x27;s degree in Data Science at the School of Mathematical Sciences, Peking University.</p></div><div class="flex items-start space-x-3"><span class="text-xs text-neutral-500 mt-1 w-16 flex-shrink-0">2025-06</span><p class="text-sm text-neutral-700">Graduated with a BSc degree in Mathematics and Applied Mathematics from Dalian University of Technology.</p></div></div></section></section></div></div></div><!--$--><!--/$--><!--$--><!--/$--></main><footer class="border-t border-neutral-200/50 bg-neutral-50/50 dark:bg-neutral-900/50 dark:border-neutral-700/50"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6"><div class="flex flex-col sm:flex-row justify-between items-center gap-2"><p class="text-xs text-neutral-500">Last updated<!-- -->: <!-- -->December 6, 2026</p><p class="text-xs text-neutral-500 flex items-center"><a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer">Built with PRISM</a><span class="ml-2">🚀</span></p></div></div></footer></div><script src="/_next/static/chunks/webpack-c91f45863e57a8cf.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n3:I[83719,[\"825\",\"static/chunks/825-bed67507c86aac57.js\",\"455\",\"static/chunks/455-586286605bb2fe64.js\",\"177\",\"static/chunks/app/layout-0f0262268fccdaef.js\"],\"ThemeProvider\"]\n4:I[82691,[\"825\",\"static/chunks/825-bed67507c86aac57.js\",\"455\",\"static/chunks/455-586286605bb2fe64.js\",\"177\",\"static/chunks/app/layout-0f0262268fccdaef.js\"],\"LocaleProvider\"]\n5:I[24574,[\"825\",\"static/chunks/825-bed67507c86aac57.js\",\"455\",\"static/chunks/455-586286605bb2fe64.js\",\"177\",\"static/chunks/app/layout-0f0262268fccdaef.js\"],\"default\"]\n6:I[87555,[],\"\"]\n7:I[31295,[],\"\"]\n8:I[52548,[\"825\",\"static/chunks/825-bed67507c86aac57.js\",\"455\",\"static/chunks/455-586286605bb2fe64.js\",\"177\",\"static/chunks/app/layout-0f0262268fccdaef.js\"],\"default\"]\n9:I[88084,[\"825\",\"static/chunks/825-bed67507c86aac57.js\",\"907\",\"static/chunks/907-2cd7e1d0c959c85b.js\",\"95\",\"static/chunks/95-4bd0087635c73904.js\",\"974\",\"static/chunks/app/page-a01a6f3074bd3fe0.js\"],\"default\"]\n16:I[59665,[],\"MetadataBoundary\"]\n18:I[59665,[],\"OutletBoundary\"]\n1b:I[74911,[],\"AsyncMetadataOutlet\"]\n1d:I[59665,[],\"ViewportBoundary\"]\n1f:I[26614,[],\"\"]\n:HL[\"/_next/static/css/5ee6c7bb1b964c9b.css\",\"style\"]\n2:T590,\n    try {\n      const cfg = {\"enabled\":true,\"locales\":[\"zh\",\"en\"],\"defaultLocale\":\"en\",\"mode\":\"auto\",\"fixedLocale\":\"en\",\"persist\":true,\"switcher\":true,\"labels\":{\"zh\":\"中文\",\"en\":\"English\"}};\n      const storageKey = 'locale-storage';\n      const normalize = (value) =\u003e typeof value === 'string' ? value.trim().replace('_', '-').toLowerCase() : '';\n      const matchLocale = (candidate) =\u003e {\n        const normalized = normalize(candidate);\n        if (!normalized) return null;\n        if (cfg.locales.includes(normalized)) return normalized;\n        const language = normalized.split('-')[0];\n        if (cfg.locales.includes(language)) return language;\n        return null;\n      };\n\n      let resolved = null;\n\n      if (cfg.persist) {\n        resolved = matchLocale(localStorage.getItem(storageKey));\n      }\n\n      if (!resolved) {\n        if (cfg.mode === 'fixed') {\n      "])</script><script>self.__next_f.push([1,"    resolved = cfg.fixedLocale;\n        } else {\n          resolved = matchLocale(navigator.language);\n        }\n      }\n\n      if (!resolved) {\n        resolved = cfg.defaultLocale;\n      }\n\n      const root = document.documentElement;\n      root.lang = resolved;\n      root.setAttribute('data-locale', resolved);\n\n      if (cfg.persist) {\n        localStorage.setItem(storageKey, resolved);\n      }\n    } catch (e) {\n      const root = document.documentElement;\n      root.lang = 'en';\n      root.setAttribute('data-locale', 'en');\n    }\n  a:T538,When large language models generate from retrieved or augmented contexts, conflicts between external context and parametric priors remain a central reliability bottleneck. Existing contrastive decoding methods follow a context-aware paradigm that unilaterally amplifies context over parametric priors, overwriting correct priors when the context is erroneous. We generalize this to a conflict-aware paradigm that dynamically allocates authority between prior and context based on conflict signals, rather than presupposing context trustworthiness. We show that the affine combination of prior and context logits yields a power family with an inherent regime asymmetry: extrapolation amplifies errors unboundedly when the prior is correct, interpolation under-corrects when the context is correct, and no static regime covers both. Existing contrastive decoding methods are instances of this family, mostly extrapolative. To evaluate both conflict directions, we propose TriState-Bench, a model-aware evaluation protocol that calibrates per-model prior knowledge to measure three conflict states: correction, resistance, and agreement. To resolve the asymmetry, we propose Adaptive Regime Routing (ARR), which routes between regimes at each step, lifting resistance EM from below 6 to 16–33 without sacrificing correction or agreement.b:T722,@misc{jiang2026contextaware,\n  title = {From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs},\n  author = "])</script><script>self.__next_f.push([1,"{Runze Jiang and Taiqiang Wu and Yan Wang and Bingyu Zhu and Longtao Huang},\n  year = {2026},\n  month = {jun},\n  journal = {arXiv preprint arXiv:2606.10298},\n  eprint = {2606.10298},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.AI},\n  doi = {10.48550/arXiv.2606.10298},\n  url = {https://arxiv.org/abs/2606.10298},\n  abstract = {When large language models generate from retrieved or augmented contexts, conflicts between external context and parametric priors remain a central reliability bottleneck. Existing contrastive decoding methods follow a context-aware paradigm that unilaterally amplifies context over parametric priors, overwriting correct priors when the context is erroneous. We generalize this to a conflict-aware paradigm that dynamically allocates authority between prior and context based on conflict signals, rather than presupposing context trustworthiness. We show that the affine combination of prior and context logits yields a power family with an inherent regime asymmetry: extrapolation amplifies errors unboundedly when the prior is correct, interpolation under-corrects when the context is correct, and no static regime covers both. Existing contrastive decoding methods are instances of this family, mostly extrapolative. To evaluate both conflict directions, we propose TriState-Bench, a model-aware evaluation protocol that calibrates per-model prior knowledge to measure three conflict states: correction, resistance, and agreement. To resolve the asymmetry, we propose Adaptive Regime Routing (ARR), which routes between regimes at each step, lifting resistance EM from below 6 to 16–33 without sacrificing correction or agreement.}\n}c:T4e2,Structural understanding of natural language requires explicit recovery of internal meaning structures (entities, facts, nested relations), yet current structural-analytic tasks are fragmented by inconsistent task requirements across datasets. We investigate the problem of robust cross-task structural understanding under heterogeneous requirements across structural-ana"])</script><script>self.__next_f.push([1,"lytic tasks and outline a perspective called Analytic NLP in which tasks can be reformulated into a representation-then-decision paradigm. In this paper, we suggest a solution for the representation layer, called Lingua-Graph, which explicitly captures entities, facts, and relations. By representing predictions as explicit graphs with labeled nodes and edges, Lingua-Graph also improves interpretability, enabling transparent inspection and error analysis of intermediate meaning structures. We construct a labeled Lingua-Graph dataset and train a baseline parser. Experiments show that Lingua-Graph provides substantially higher entity-structure hostability than alternative representations on average, and OpenIE systems based on Lingua-Graph achieve superior performance on three benchmarks, demonstrating that better intermediate structures translate into downstream gains.d:T783,@inproceedings{sun-etal-2026-lingua,\n  title = {Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing},\n  author = {Sun, Mingming and Jiang, Runze and Zhangchenxi, Zhu and Peng, Minlong and Cai, Yunfeng},\n  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  year = {2026},\n  month = {jul},\n  pages = {24630--24646},\n  address = {San Diego, California, United States},\n  publisher = {Association for Computational Linguistics},\n  doi = {10.18653/v1/2026.acl-long.1129},\n  url = {https://aclanthology.org/2026.acl-long.1129/},\n  abstract = {Structural understanding of natural language requires explicit recovery of internal meaning structures (entities, facts, nested relations), yet current structural-analytic tasks are fragmented by inconsistent task requirements across datasets. We investigate the problem of robust cross-task structural understanding under heterogeneous requirements across structural-analytic tasks and outline a perspective called Analytic NLP in which tasks can be reformulated into a representation-then-d"])</script><script>self.__next_f.push([1,"ecision paradigm. In this paper, we suggest a solution for the representation layer, called Lingua-Graph, which explicitly captures entities, facts, and relations. By representing predictions as explicit graphs with labeled nodes and edges, Lingua-Graph also improves interpretability, enabling transparent inspection and error analysis of intermediate meaning structures. We construct a labeled Lingua-Graph dataset and train a baseline parser. Experiments show that Lingua-Graph provides substantially higher entity-structure hostability than alternative representations on average, and OpenIE systems based on Lingua-Graph achieve superior performance on three benchmarks, demonstrating that better intermediate structures translate into downstream gains.}\n}e:T9d8,"])</script><script>self.__next_f.push([1,"The rapid advancement of artificial intelligence is transforming its role in real-world organizations from assisting with isolated tasks to understanding complex organizational circumstances and performing sustained organizational work. Realizing this transformation requires AI systems to effectively utilize heterogeneous and continuously evolving organizational context, construct and maintain organizational understanding, perform reliable organizational work, and continually improve their capabilities through experience and feedback. We conceptualize this integrated capability as organizational intelligence. Despite remarkable progress in related research, the field remains fragmented, lacking a unified theoretical foundation and a systematic understanding of the capabilities underlying organizational intelligence. This survey presents the first unified research framework for organizational intelligence grounded in the functional requirements of transforming organizational context into reliable work and sustaining capability improvement. We establish its conceptual and formal foundations and introduce the CMWE framework, comprising four core functional dimensions: organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution. Through a comprehensive and critical synthesis of existing research, we systematically examine the methodological advances, fundamental challenges, and interdependencies across these dimensions. Furthermore, we pioneer the conceptualization of system-level quality for organizational intelligence, establishing normativity, robustness, and scalability as three complementary quality dimensions. By unifying functional capabilities and system-level quality, we introduce a novel holistic evaluation perspective and systematically analyze existing benchmarks to uncover critical research and evaluation gaps. Building upon these contributions, we formulate a coherent research agenda spanning organizational data foundations, organizational understanding mechanisms, verifiable work progression, and diagnosis-driven capability evolution. This survey establishes a unified foundation for organizational intelligence as an emerging research field and calls upon the research community to collectively advance the transformation from organizational context to reliable work, shaping the next generation of intelligent systems capable of understanding, working within, and continually adapting to real-world organizations."])</script><script>self.__next_f.push([1,"f:Tcdd,"])</script><script>self.__next_f.push([1,"@article{zhang-organizational-intelligence,\n  title = {From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of {LLM}},\n  author = {Xuekun Zhang and Yu Mi and Yan Wang and Yuzhou Chen and Yifan Zhu and Zhixuan Chu and Runze Jiang and Yichen Sun and Qirui Liu and Licheng Pan and Han Zheng and Boxuan Wang and Yabo Chen and Long Ma and Cheng Deng and Zhizhi Peng and Shuaike Dong and Liu Yang and Zhujun Xue and Boran Jin and Zhen Wang and Yitong Yang and Zhen Bi and Dongyuan Li and Bingyu Zhu and Longtao Huang and Kui Ren},\n  year = {2026},\n  month = {December},\n  journal = {Preprints},\n  publisher = {Preprints},\n  doi = {10.20944/preprints202612.0462.v1},\n  url = {https://www.preprints.org/manuscript/202612.0462/v1},\n  abstract = {The rapid advancement of artificial intelligence is transforming its role in real-world organizations from assisting with isolated tasks to understanding complex organizational circumstances and performing sustained organizational work. Realizing this transformation requires AI systems to effectively utilize heterogeneous and continuously evolving organizational context, construct and maintain organizational understanding, perform reliable organizational work, and continually improve their capabilities through experience and feedback. We conceptualize this integrated capability as organizational intelligence. Despite remarkable progress in related research, the field remains fragmented, lacking a unified theoretical foundation and a systematic understanding of the capabilities underlying organizational intelligence. This survey presents the first unified research framework for organizational intelligence grounded in the functional requirements of transforming organizational context into reliable work and sustaining capability improvement. We establish its conceptual and formal foundations and introduce the CMWE framework, comprising four core functional dimensions: organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution. Through a comprehensive and critical synthesis of existing research, we systematically examine the methodological advances, fundamental challenges, and interdependencies across these dimensions. Furthermore, we pioneer the conceptualization of system-level quality for organizational intelligence, establishing normativity, robustness, and scalability as three complementary quality dimensions. By unifying functional capabilities and system-level quality, we introduce a novel holistic evaluation perspective and systematically analyze existing benchmarks to uncover critical research and evaluation gaps. Building upon these contributions, we formulate a coherent research agenda spanning organizational data foundations, organizational understanding mechanisms, verifiable work progression, and diagnosis-driven capability evolution. This survey establishes a unified foundation for organizational intelligence as an emerging research field and calls upon the research community to collectively advance the transformation from organizational context to reliable work, shaping the next generation of intelligent systems capable of understanding, working within, and continually adapting to real-world organizations.}\n}"])</script><script>self.__next_f.push([1,"10:T538,When large language models generate from retrieved or augmented contexts, conflicts between external context and parametric priors remain a central reliability bottleneck. Existing contrastive decoding methods follow a context-aware paradigm that unilaterally amplifies context over parametric priors, overwriting correct priors when the context is erroneous. We generalize this to a conflict-aware paradigm that dynamically allocates authority between prior and context based on conflict signals, rather than presupposing context trustworthiness. We show that the affine combination of prior and context logits yields a power family with an inherent regime asymmetry: extrapolation amplifies errors unboundedly when the prior is correct, interpolation under-corrects when the context is correct, and no static regime covers both. Existing contrastive decoding methods are instances of this family, mostly extrapolative. To evaluate both conflict directions, we propose TriState-Bench, a model-aware evaluation protocol that calibrates per-model prior knowledge to measure three conflict states: correction, resistance, and agreement. To resolve the asymmetry, we propose Adaptive Regime Routing (ARR), which routes between regimes at each step, lifting resistance EM from below 6 to 16–33 without sacrificing correction or agreement.11:T722,@misc{jiang2026contextaware,\n  title = {From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs},\n  author = {Runze Jiang and Taiqiang Wu and Yan Wang and Bingyu Zhu and Longtao Huang},\n  year = {2026},\n  month = {jun},\n  journal = {arXiv preprint arXiv:2606.10298},\n  eprint = {2606.10298},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.AI},\n  doi = {10.48550/arXiv.2606.10298},\n  url = {https://arxiv.org/abs/2606.10298},\n  abstract = {When large language models generate from retrieved or augmented contexts, conflicts between external context and parametric priors remain a central reliability bottleneck. Existing contrastive decoding methods"])</script><script>self.__next_f.push([1," follow a context-aware paradigm that unilaterally amplifies context over parametric priors, overwriting correct priors when the context is erroneous. We generalize this to a conflict-aware paradigm that dynamically allocates authority between prior and context based on conflict signals, rather than presupposing context trustworthiness. We show that the affine combination of prior and context logits yields a power family with an inherent regime asymmetry: extrapolation amplifies errors unboundedly when the prior is correct, interpolation under-corrects when the context is correct, and no static regime covers both. Existing contrastive decoding methods are instances of this family, mostly extrapolative. To evaluate both conflict directions, we propose TriState-Bench, a model-aware evaluation protocol that calibrates per-model prior knowledge to measure three conflict states: correction, resistance, and agreement. To resolve the asymmetry, we propose Adaptive Regime Routing (ARR), which routes between regimes at each step, lifting resistance EM from below 6 to 16–33 without sacrificing correction or agreement.}\n}12:T4e2,Structural understanding of natural language requires explicit recovery of internal meaning structures (entities, facts, nested relations), yet current structural-analytic tasks are fragmented by inconsistent task requirements across datasets. We investigate the problem of robust cross-task structural understanding under heterogeneous requirements across structural-analytic tasks and outline a perspective called Analytic NLP in which tasks can be reformulated into a representation-then-decision paradigm. In this paper, we suggest a solution for the representation layer, called Lingua-Graph, which explicitly captures entities, facts, and relations. By representing predictions as explicit graphs with labeled nodes and edges, Lingua-Graph also improves interpretability, enabling transparent inspection and error analysis of intermediate meaning structures. We construct a labeled Lingua-Graph dataset a"])</script><script>self.__next_f.push([1,"nd train a baseline parser. Experiments show that Lingua-Graph provides substantially higher entity-structure hostability than alternative representations on average, and OpenIE systems based on Lingua-Graph achieve superior performance on three benchmarks, demonstrating that better intermediate structures translate into downstream gains.13:T783,@inproceedings{sun-etal-2026-lingua,\n  title = {Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing},\n  author = {Sun, Mingming and Jiang, Runze and Zhangchenxi, Zhu and Peng, Minlong and Cai, Yunfeng},\n  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  year = {2026},\n  month = {jul},\n  pages = {24630--24646},\n  address = {San Diego, California, United States},\n  publisher = {Association for Computational Linguistics},\n  doi = {10.18653/v1/2026.acl-long.1129},\n  url = {https://aclanthology.org/2026.acl-long.1129/},\n  abstract = {Structural understanding of natural language requires explicit recovery of internal meaning structures (entities, facts, nested relations), yet current structural-analytic tasks are fragmented by inconsistent task requirements across datasets. We investigate the problem of robust cross-task structural understanding under heterogeneous requirements across structural-analytic tasks and outline a perspective called Analytic NLP in which tasks can be reformulated into a representation-then-decision paradigm. In this paper, we suggest a solution for the representation layer, called Lingua-Graph, which explicitly captures entities, facts, and relations. By representing predictions as explicit graphs with labeled nodes and edges, Lingua-Graph also improves interpretability, enabling transparent inspection and error analysis of intermediate meaning structures. We construct a labeled Lingua-Graph dataset and train a baseline parser. Experiments show that Lingua-Graph provides substantially higher entity-structure hostabilit"])</script><script>self.__next_f.push([1,"y than alternative representations on average, and OpenIE systems based on Lingua-Graph achieve superior performance on three benchmarks, demonstrating that better intermediate structures translate into downstream gains.}\n}14:T9d8,"])</script><script>self.__next_f.push([1,"The rapid advancement of artificial intelligence is transforming its role in real-world organizations from assisting with isolated tasks to understanding complex organizational circumstances and performing sustained organizational work. Realizing this transformation requires AI systems to effectively utilize heterogeneous and continuously evolving organizational context, construct and maintain organizational understanding, perform reliable organizational work, and continually improve their capabilities through experience and feedback. We conceptualize this integrated capability as organizational intelligence. Despite remarkable progress in related research, the field remains fragmented, lacking a unified theoretical foundation and a systematic understanding of the capabilities underlying organizational intelligence. This survey presents the first unified research framework for organizational intelligence grounded in the functional requirements of transforming organizational context into reliable work and sustaining capability improvement. We establish its conceptual and formal foundations and introduce the CMWE framework, comprising four core functional dimensions: organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution. Through a comprehensive and critical synthesis of existing research, we systematically examine the methodological advances, fundamental challenges, and interdependencies across these dimensions. Furthermore, we pioneer the conceptualization of system-level quality for organizational intelligence, establishing normativity, robustness, and scalability as three complementary quality dimensions. By unifying functional capabilities and system-level quality, we introduce a novel holistic evaluation perspective and systematically analyze existing benchmarks to uncover critical research and evaluation gaps. Building upon these contributions, we formulate a coherent research agenda spanning organizational data foundations, organizational understanding mechanisms, verifiable work progression, and diagnosis-driven capability evolution. This survey establishes a unified foundation for organizational intelligence as an emerging research field and calls upon the research community to collectively advance the transformation from organizational context to reliable work, shaping the next generation of intelligent systems capable of understanding, working within, and continually adapting to real-world organizations."])</script><script>self.__next_f.push([1,"15:Tcdd,"])</script><script>self.__next_f.push([1,"@article{zhang-organizational-intelligence,\n  title = {From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of {LLM}},\n  author = {Xuekun Zhang and Yu Mi and Yan Wang and Yuzhou Chen and Yifan Zhu and Zhixuan Chu and Runze Jiang and Yichen Sun and Qirui Liu and Licheng Pan and Han Zheng and Boxuan Wang and Yabo Chen and Long Ma and Cheng Deng and Zhizhi Peng and Shuaike Dong and Liu Yang and Zhujun Xue and Boran Jin and Zhen Wang and Yitong Yang and Zhen Bi and Dongyuan Li and Bingyu Zhu and Longtao Huang and Kui Ren},\n  year = {2026},\n  month = {December},\n  journal = {Preprints},\n  publisher = {Preprints},\n  doi = {10.20944/preprints202612.0462.v1},\n  url = {https://www.preprints.org/manuscript/202612.0462/v1},\n  abstract = {The rapid advancement of artificial intelligence is transforming its role in real-world organizations from assisting with isolated tasks to understanding complex organizational circumstances and performing sustained organizational work. Realizing this transformation requires AI systems to effectively utilize heterogeneous and continuously evolving organizational context, construct and maintain organizational understanding, perform reliable organizational work, and continually improve their capabilities through experience and feedback. We conceptualize this integrated capability as organizational intelligence. Despite remarkable progress in related research, the field remains fragmented, lacking a unified theoretical foundation and a systematic understanding of the capabilities underlying organizational intelligence. This survey presents the first unified research framework for organizational intelligence grounded in the functional requirements of transforming organizational context into reliable work and sustaining capability improvement. We establish its conceptual and formal foundations and introduce the CMWE framework, comprising four core functional dimensions: organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution. Through a comprehensive and critical synthesis of existing research, we systematically examine the methodological advances, fundamental challenges, and interdependencies across these dimensions. Furthermore, we pioneer the conceptualization of system-level quality for organizational intelligence, establishing normativity, robustness, and scalability as three complementary quality dimensions. By unifying functional capabilities and system-level quality, we introduce a novel holistic evaluation perspective and systematically analyze existing benchmarks to uncover critical research and evaluation gaps. Building upon these contributions, we formulate a coherent research agenda spanning organizational data foundations, organizational understanding mechanisms, verifiable work progression, and diagnosis-driven capability evolution. This survey establishes a unified foundation for organizational intelligence as an emerging research field and calls upon the research community to collectively advance the transformation from organizational context to reliable work, shaping the next generation of intelligent systems capable of understanding, working within, and continually adapting to real-world organizations.}\n}"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"b\":\"JJCswa4NKuRGcn-liDEWB\",\"p\":\"\",\"c\":[\"\",\"\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/5ee6c7bb1b964c9b.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"scroll-smooth\",\"suppressHydrationWarning\":true,\"children\":[[\"$\",\"head\",null,{\"children\":[[\"$\",\"link\",null,{\"rel\":\"icon\",\"href\":\"/web-logo.svg\",\"type\":\"image/svg+xml\"}],[\"$\",\"link\",null,{\"rel\":\"dns-prefetch\",\"href\":\"https://jialeliu.com\"}],[\"$\",\"link\",null,{\"rel\":\"preconnect\",\"href\":\"https://jialeliu.com\",\"crossOrigin\":\"\"}],[\"$\",\"link\",null,{\"rel\":\"preload\",\"as\":\"font\",\"type\":\"font/woff2\",\"href\":\"https://jialeliu.com/fonts/georgiab.woff2\",\"crossOrigin\":\"\"}],[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"\\n              try {\\n                const theme = localStorage.getItem('theme-storage');\\n                const parsed = theme ? JSON.parse(theme) : null;\\n                const setting = parsed?.state?.theme || 'system';\\n                const prefersDark = typeof window !== 'undefined' \u0026\u0026 window.matchMedia \u0026\u0026 window.matchMedia('(prefers-color-scheme: dark)').matches;\\n                const effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));\\n                var root = document.documentElement;\\n                root.classList.add(effective);\\n                root.setAttribute('data-theme', effective);\\n              } catch (e) {\\n                var root = document.documentElement;\\n                root.classList.add('light');\\n                root.setAttribute('data-theme', 'light');\\n              }\\n            \"}}],[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"$2\"}}]]}],[\"$\",\"body\",null,{\"className\":\"font-sans antialiased\",\"children\":[\"$\",\"$L3\",null,{\"children\":[\"$\",\"$L4\",null,{\"config\":{\"enabled\":true,\"locales\":[\"zh\",\"en\"],\"defaultLocale\":\"en\",\"mode\":\"auto\",\"fixedLocale\":\"en\",\"persist\":true,\"switcher\":true,\"labels\":{\"zh\":\"中文\",\"en\":\"English\"}},\"children\":[[\"$\",\"$L5\",null,{\"items\":[{\"title\":\"Homepage\",\"type\":\"page\",\"target\":\"about\",\"href\":\"/\"},{\"title\":\"Publications\",\"type\":\"page\",\"target\":\"publications\",\"href\":\"/publications\"},{\"title\":\"Projects\",\"type\":\"page\",\"target\":\"projects\",\"href\":\"/projects\"},{\"title\":\"Experiences\",\"type\":\"page\",\"target\":\"experiences\",\"href\":\"/experiences\"},{\"title\":\"Blogs\",\"type\":\"page\",\"target\":\"blogs\",\"href\":\"/blogs\"},{\"title\":\"CV\",\"type\":\"page\",\"target\":\"cv\",\"href\":\"/cv\"}],\"siteTitle\":\"Runze Jiang\",\"i18n\":\"$0:f:0:1:1:props:children:1:props:children:1:props:children:props:children:props:config\",\"itemsByLocale\":{\"zh\":[{\"title\":\"首页\",\"type\":\"page\",\"target\":\"about\",\"href\":\"/\"},{\"title\":\"论文\",\"type\":\"page\",\"target\":\"publications\",\"href\":\"/publications\"},{\"title\":\"项目\",\"type\":\"page\",\"target\":\"projects\",\"href\":\"/projects\"},{\"title\":\"经历\",\"type\":\"page\",\"target\":\"experiences\",\"href\":\"/experiences\"},{\"title\":\"博客\",\"type\":\"page\",\"target\":\"blogs\",\"href\":\"/blogs\"},{\"title\":\"简历\",\"type\":\"page\",\"target\":\"cv\",\"href\":\"/cv\"}],\"en\":[{\"title\":\"Homepage\",\"type\":\"page\",\"target\":\"about\",\"href\":\"/\"},{\"title\":\"Publications\",\"type\":\"page\",\"target\":\"publications\",\"href\":\"/publications\"},{\"title\":\"Projects\",\"type\":\"page\",\"target\":\"projects\",\"href\":\"/projects\"},{\"title\":\"Experiences\",\"type\":\"page\",\"target\":\"experiences\",\"href\":\"/experiences\"},{\"title\":\"Blogs\",\"type\":\"page\",\"target\":\"blogs\",\"href\":\"/blogs\"},{\"title\":\"CV\",\"type\":\"page\",\"target\":\"cv\",\"href\":\"/cv\"}]},\"siteTitleByLocale\":{\"zh\":\"姜润泽\",\"en\":\"Runze Jiang\"}}],[\"$\",\"main\",null,{\"className\":\"min-h-screen pt-16 lg:pt-20\",\"children\":[\"$\",\"$L6\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}],[\"$\",\"$L8\",null,{\"lastUpdatedByLocale\":{\"zh\":\"2026年12月6日\",\"en\":\"December 6, 2026\"},\"defaultLocale\":\"en\"}]]}]}]}]]}]]}],{\"children\":[\"__PAGE__\",[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L9\",null,{\"dataByLocale\":{\"zh\":{\"author\":{\"name\":\"姜润泽\",\"title\":\"硕士研究生\",\"institution\":\"北京大学\",\"avatar\":\"/bio.jpg\"},\"social\":{\"email\":[\"2501210087@stu.pku.edu.cn\",\"keith.jiang10@gmail.com\",\"j944029213@163.com\"],\"location\":\"北京\",\"location_url\":\"https://maps.google.com\",\"location_details\":[\"北京大学，北京\"],\"google_scholar\":\"https://scholar.google.com\",\"orcid\":\"https://orcid.org\",\"github\":\"https://github.com/keith-Jiang\",\"linkedin\":\"https://linkedin.com\"},\"features\":{\"enable_likes\":true},\"researchInterests\":[\"大模型知识机理\",\"大模型上下文与记忆\",\"企业智能体\"],\"sections\":[{\"id\":\"about\",\"type\":\"markdown\",\"source\":\"bio.md\",\"title\":\"关于我\",\"content\":\"我目前是[北京大学](https://www.pku.edu.cn/)数学科学学院的硕士研究生，导师是[黄文彬教授](http://im.pku.edu.cn/szll/xxzzyxxsjyjs/hwb/index.htm)。\\n\\n此前，我在[大连理工大学](https://www.dlut.edu.cn/)数学科学学院获得数学与应用数学理学学士学位。\\n\\n我目前的研究方向是**大模型知识机理**与 **LLM Agent**。如果你对这些方向感兴趣，欢迎通过我的学生邮箱与我交流或探讨合作。\\n\\n科研之外，我热爱篮球、健身和唱歌。无论是学术研究还是生活爱好，我都非常乐意结交新朋友、分享经历！\\n\"},{\"id\":\"featured_publications\",\"type\":\"publications\",\"title\":\"精选论文\",\"filter\":\"selected\",\"limit\":3,\"publications\":[{\"id\":\"jiang2026contextaware\",\"title\":\"From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs\",\"authors\":[{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Taiqiang Wu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Bingyu Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Longtao Huang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":4,\"month\":\"6\",\"type\":\"preprint\",\"status\":\"published\",\"tags\":[\"knowledge_mechanism\",\"knowledge_conflict\",\"contrastive_decoding\"],\"keywords\":[\"Large Language Models\",\"Knowledge Conflict\",\"Contrastive Decoding\"],\"researchArea\":\"machine-learning\",\"journal\":\"arXiv:2606.10298\",\"conference\":\"\",\"venue\":\"arXiv:2606.10298\",\"venueTag\":\"Preprint\",\"doi\":\"10.48550/arXiv.2606.10298\",\"url\":\"https://arxiv.org/abs/2606.10298\",\"code\":\"https://github.com/keith-Jiang/Conflict-Aware-Decoding\",\"abstract\":\"$a\",\"description\":\"Conflict-aware contrastive decoding and adaptive regime routing for knowledge conflicts in LLMs.\",\"selected\":true,\"sortOrder\":1,\"figures\":[],\"bibtex\":\"$b\"},{\"id\":\"sun-etal-2026-lingua\",\"title\":\"Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing\",\"authors\":[{\"name\":\"Mingming Sun\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhu Zhangchenxi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Minlong Peng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yunfeng Cai\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":0,\"month\":\"7\",\"type\":\"conference\",\"status\":\"published\",\"tags\":[\"knowledge_mechanism\",\"knowledge_representation\",\"knowledge_graph\"],\"keywords\":[\"Analytic NLP\",\"Open Information Extraction\",\"Structured Representation\"],\"researchArea\":\"signal-processing\",\"journal\":\"\",\"conference\":\"Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)\",\"venue\":\"Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) 2026\",\"venueTag\":\"ACL 2026\",\"pages\":\"24630--24646\",\"doi\":\"10.18653/v1/2026.acl-long.1129\",\"url\":\"https://aclanthology.org/2026.acl-long.1129/\",\"code\":\"https://github.com/rudaoshi/Lingua\",\"abstract\":\"$c\",\"description\":\"A unified graph representation for cross-task analytic language processing and Open Information Extraction.\",\"selected\":true,\"sortOrder\":2,\"figures\":[\"/papers/lingua-graph.png\"],\"bibtex\":\"$d\"},{\"id\":\"zhang-organizational-intelligence\",\"title\":\"From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM\",\"authors\":[{\"name\":\"Xuekun Zhang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yu Mi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yuzhou Chen\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yifan Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhixuan Chu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yichen Sun\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Qirui Liu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Licheng Pan\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Han Zheng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Boxuan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yabo Chen\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Long Ma\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Cheng Deng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhizhi Peng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Shuaike Dong\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Liu Yang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhujun Xue\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Boran Jin\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhen Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yitong Yang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhen Bi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Dongyuan Li\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Bingyu Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Longtao Huang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Kui Ren\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":0,\"month\":\"12\",\"type\":\"journal\",\"status\":\"published\",\"tags\":[\"organizational_intelligence\",\"organizational_context\",\"llm_agents\",\"survey\"],\"keywords\":[\"Organizational Intelligence\",\"Organizational Context\",\"LLM Agents\",\"Survey\"],\"researchArea\":\"machine-learning\",\"journal\":\"Preprints\",\"conference\":\"\",\"venue\":\"Preprints 2026\",\"venueTag\":\"Preprint\",\"doi\":\"10.20944/preprints202612.0462.v1\",\"url\":\"https://www.preprints.org/manuscript/202612.0462/v1\",\"code\":\"https://github.com/organizational-intelligence/Awesome-organizational-intelligence\",\"abstract\":\"$e\",\"description\":\"A unified CMWE framework for organizational intelligence, covering organizational context grounding, modeling, work patterns, evolution, and system-level quality evaluation.\",\"selected\":true,\"sortOrder\":3,\"figures\":[\"/papers/organizational-intelligence.png\"],\"bibtex\":\"$f\"}]},{\"id\":\"projects\",\"type\":\"projects\",\"title\":\"精选项目\",\"limit\":1,\"projects\":[{\"logo\":\"/EAX-logo.svg\",\"institution\":\"EvoAgentX\",\"department\":\"GitHub\",\"major\":\"自进化多智能体框架\",\"date\":\"2025.9 - 2026.1\",\"link\":\"https://github.com/ANative-Lab/EvoAgentX\",\"github_repo\":\"ANative-Lab/EvoAgentX\",\"github_stars\":3449,\"content\":\"参与 HowOne AI 自进化多智能体框架开发，涉及自动化工作流生成、多种进化算法与工具集成。\",\"tags\":[\"LLM Agent\",\"自进化智能体\",\"HowOne AI\"]}]},{\"id\":\"blogs\",\"type\":\"notes\",\"title\":\"精选博客\",\"limit\":3,\"posts\":[{\"id\":\"bm25-sparse-retrieval\",\"title\":\"第 01 课：BM25 稀疏召回\",\"date\":\"2026-11-21\",\"description\":\"从公式、分词、切块、离线索引到在线 Top-K 检索，完整拆解 BM25 的原理与实现。\",\"tags\":[\"RAG systems\"],\"reading_time\":\"30 分钟\",\"author\":\"姜润泽\"}]},{\"id\":\"news\",\"type\":\"list\",\"title\":\"动态\",\"source\":\"news.toml\",\"items\":[{\"date\":\"2025-09\",\"content\":\"开始在北京大学数学科学学院攻读数据科学硕士学位。\"},{\"date\":\"2025-06\",\"content\":\"从大连理工大学毕业，获得数学与应用数学理学学士学位。\"}]}]},\"en\":{\"author\":{\"name\":\"Runze Jiang\",\"title\":\"Master Student\",\"institution\":\"Peking University\",\"avatar\":\"/bio.jpg\"},\"social\":{\"email\":[\"2501210087@stu.pku.edu.cn\",\"keith.jiang10@gmail.com\",\"j944029213@163.com\"],\"location\":\"Beijing\",\"location_url\":\"https://maps.google.com\",\"location_details\":[\"Peking University, Beijing\"],\"google_scholar\":\"https://scholar.google.com\",\"orcid\":\"https://orcid.org\",\"github\":\"https://github.com/keith-Jiang\",\"linkedin\":\"https://linkedin.com\"},\"features\":{\"enable_likes\":true},\"researchInterests\":[\"LLM Knowledge Mechanisms\",\"Context and Memory in LLMs\",\"Enterprise Agents\"],\"sections\":[{\"id\":\"about\",\"type\":\"markdown\",\"source\":\"bio.md\",\"title\":\"About Me\",\"content\":\"I am a Master's student at the School of Mathematical Sciences, [Peking University](https://www.pku.edu.cn/), advised by [Prof. Wenbin Huang](http://im.pku.edu.cn/szll/xxzzyxxsjyjs/hwb/index.htm).\\n\\nPrior to this, I obtained a BSc degree in Mathematics and Applied Mathematics from the School of Mathematical Sciences, [Dalian University of Technology](https://www.dlut.edu.cn/).\\n\\nMy current research focuses on **LLM Knowledge Mechanisms** and **LLM Agents**. If you are interested in these areas, please feel free to reach out for discussion or collaboration via my student email.\\n\\nBeyond my research, I am a huge fan of basketball, fitness, and singing. I am always open to making new friends and sharing experiences, whether in academic research or life hobbies!\"},{\"id\":\"featured_publications\",\"type\":\"publications\",\"title\":\"Selected Publications\",\"filter\":\"selected\",\"limit\":3,\"publications\":[{\"id\":\"jiang2026contextaware\",\"title\":\"From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs\",\"authors\":[{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Taiqiang Wu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Bingyu Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Longtao Huang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":4,\"month\":\"6\",\"type\":\"preprint\",\"status\":\"published\",\"tags\":[\"knowledge_mechanism\",\"knowledge_conflict\",\"contrastive_decoding\"],\"keywords\":[\"Large Language Models\",\"Knowledge Conflict\",\"Contrastive Decoding\"],\"researchArea\":\"machine-learning\",\"journal\":\"arXiv:2606.10298\",\"conference\":\"\",\"venue\":\"arXiv:2606.10298\",\"venueTag\":\"Preprint\",\"doi\":\"10.48550/arXiv.2606.10298\",\"url\":\"https://arxiv.org/abs/2606.10298\",\"code\":\"https://github.com/keith-Jiang/Conflict-Aware-Decoding\",\"abstract\":\"$10\",\"description\":\"Conflict-aware contrastive decoding and adaptive regime routing for knowledge conflicts in LLMs.\",\"selected\":true,\"sortOrder\":1,\"figures\":[],\"bibtex\":\"$11\"},{\"id\":\"sun-etal-2026-lingua\",\"title\":\"Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing\",\"authors\":[{\"name\":\"Mingming Sun\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhu Zhangchenxi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Minlong Peng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yunfeng Cai\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":0,\"month\":\"7\",\"type\":\"conference\",\"status\":\"published\",\"tags\":[\"knowledge_mechanism\",\"knowledge_representation\",\"knowledge_graph\"],\"keywords\":[\"Analytic NLP\",\"Open Information Extraction\",\"Structured Representation\"],\"researchArea\":\"signal-processing\",\"journal\":\"\",\"conference\":\"Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)\",\"venue\":\"Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) 2026\",\"venueTag\":\"ACL 2026\",\"pages\":\"24630--24646\",\"doi\":\"10.18653/v1/2026.acl-long.1129\",\"url\":\"https://aclanthology.org/2026.acl-long.1129/\",\"code\":\"https://github.com/rudaoshi/Lingua\",\"abstract\":\"$12\",\"description\":\"A unified graph representation for cross-task analytic language processing and Open Information Extraction.\",\"selected\":true,\"sortOrder\":2,\"figures\":[\"/papers/lingua-graph.png\"],\"bibtex\":\"$13\"},{\"id\":\"zhang-organizational-intelligence\",\"title\":\"From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM\",\"authors\":[{\"name\":\"Xuekun Zhang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yu Mi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yuzhou Chen\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yifan Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhixuan Chu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Runze Jiang\",\"isHighlighted\":true,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yichen Sun\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Qirui Liu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Licheng Pan\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Han Zheng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Boxuan Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yabo Chen\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Long Ma\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Cheng Deng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhizhi Peng\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Shuaike Dong\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Liu Yang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhujun Xue\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Boran Jin\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhen Wang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Yitong Yang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Zhen Bi\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Dongyuan Li\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Bingyu Zhu\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Longtao Huang\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false},{\"name\":\"Kui Ren\",\"isHighlighted\":false,\"isCorresponding\":false,\"isCoAuthor\":false}],\"year\":2026,\"citations\":0,\"month\":\"12\",\"type\":\"journal\",\"status\":\"published\",\"tags\":[\"organizational_intelligence\",\"organizational_context\",\"llm_agents\",\"survey\"],\"keywords\":[\"Organizational Intelligence\",\"Organizational Context\",\"LLM Agents\",\"Survey\"],\"researchArea\":\"machine-learning\",\"journal\":\"Preprints\",\"conference\":\"\",\"venue\":\"Preprints 2026\",\"venueTag\":\"Preprint\",\"doi\":\"10.20944/preprints202612.0462.v1\",\"url\":\"https://www.preprints.org/manuscript/202612.0462/v1\",\"code\":\"https://github.com/organizational-intelligence/Awesome-organizational-intelligence\",\"abstract\":\"$14\",\"description\":\"A unified CMWE framework for organizational intelligence, covering organizational context grounding, modeling, work patterns, evolution, and system-level quality evaluation.\",\"selected\":true,\"sortOrder\":3,\"figures\":[\"/papers/organizational-intelligence.png\"],\"bibtex\":\"$15\"}]},{\"id\":\"projects\",\"type\":\"projects\",\"title\":\"Selected Projects\",\"limit\":1,\"projects\":[{\"logo\":\"/EAX-logo.svg\",\"institution\":\"EvoAgentX\",\"department\":\"GitHub\",\"major\":\"Self-Evolving Multi-Agent Framework\",\"date\":\"2025.9 - 2026.1\",\"link\":\"https://github.com/ANative-Lab/EvoAgentX\",\"github_repo\":\"ANative-Lab/EvoAgentX\",\"github_stars\":3449,\"content\":\"A Self-Evolving Multi-Agent Framework for HowOne AI, featuring automated workflow generation, diverse evolution algorithms, and seamless tool integration.\",\"tags\":[\"LLM Agent\",\"Self-Evolving Agents\",\"HowOne AI\"]}]},{\"id\":\"blogs\",\"type\":\"notes\",\"title\":\"Selected Blogs\",\"limit\":3,\"posts\":[{\"id\":\"bm25-sparse-retrieval\",\"title\":\"Lesson 01: BM25 Sparse Retrieval\",\"date\":\"2026-11-21\",\"description\":\"A complete walkthrough of BM25, from formulas and tokenization to chunking, offline indexing, and online Top-K retrieval.\",\"tags\":[\"RAG systems\"],\"reading_time\":\"30 min\",\"author\":\"Runze Jiang\"}]},{\"id\":\"news\",\"type\":\"list\",\"title\":\"News\",\"source\":\"news.toml\",\"items\":[{\"date\":\"2025-09\",\"content\":\"Started my Master's degree in Data Science at the School of Mathematical Sciences, Peking University.\"},{\"date\":\"2025-06\",\"content\":\"Graduated with a BSc degree in Mathematics and Applied Mathematics from Dalian University of Technology.\"}]}]}},\"defaultLocale\":\"en\"}],[\"$\",\"$L16\",null,{\"children\":\"$L17\"}],null,[\"$\",\"$L18\",null,{\"children\":[\"$L19\",\"$L1a\",[\"$\",\"$L1b\",null,{\"promise\":\"$@1c\"}]]}]]}],{},null,false]},null,false],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$1\",\"2HcjxZM80PXSPYGgy68wz\",{\"children\":[[\"$\",\"$L1d\",null,{\"children\":\"$L1e\"}],null]}],null]}],false]],\"m\":\"$undefined\",\"G\":[\"$1f\",\"$undefined\"],\"s\":false,\"S\":true}\n"])</script><script>self.__next_f.push([1,"20:\"$Sreact.suspense\"\n21:I[74911,[],\"AsyncMetadata\"]\n17:[\"$\",\"$20\",null,{\"fallback\":null,\"children\":[\"$\",\"$L21\",null,{\"promise\":\"$@22\"}]}]\n"])</script><script>self.__next_f.push([1,"1a:null\n"])</script><script>self.__next_f.push([1,"1e:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n19:null\n"])</script><script>self.__next_f.push([1,"22:{\"metadata\":[[\"$\",\"title\",\"0\",{\"children\":\"Runze Jiang\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"master student at the Peking University.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"author\",\"content\":\"Runze Jiang\"}],[\"$\",\"meta\",\"3\",{\"name\":\"keywords\",\"content\":\"Runze Jiang,PhD,Research,Peking University\"}],[\"$\",\"meta\",\"4\",{\"name\":\"creator\",\"content\":\"Runze Jiang\"}],[\"$\",\"meta\",\"5\",{\"name\":\"publisher\",\"content\":\"Runze Jiang\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:title\",\"content\":\"Runze Jiang\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:description\",\"content\":\"master student at the Peking University.\"}],[\"$\",\"meta\",\"8\",{\"property\":\"og:site_name\",\"content\":\"Runze Jiang's Academic Website\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:locale\",\"content\":\"en_US\"}],[\"$\",\"meta\",\"10\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"11\",{\"name\":\"twitter:card\",\"content\":\"summary\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:title\",\"content\":\"Runze Jiang\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:description\",\"content\":\"master student at the Peking University.\"}],[\"$\",\"link\",\"14\",{\"rel\":\"icon\",\"href\":\"/web-logo.svg\"}]],\"error\":null,\"digest\":\"$undefined\"}\n1c:{\"metadata\":\"$22:metadata\",\"error\":null,\"digest\":\"$undefined\"}\n"])</script></body></html>
+        // 复制简介功能
+        document.getElementById('astronaut-btn').addEventListener('click', function(e) {
+          const text = "姜润泽，北京大学数学科学学院数据科学硕士研究生，师从黄文彬教授。本科毕业于大连理工大学数学科学学院数学与应用数学专业。研究方向包括大模型知识机理、大模型上下文与记忆，以及企业智能体。";
+          copyText(text, e);
+        });
+
+        document.getElementById('email-copy').addEventListener('click', function(e) {
+          e.preventDefault();
+          copyText(this.href.slice('mailto:'.length), e);
+        });
+
+      </script>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="resource-code" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+        </symbol>
+        <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
+        <symbol id="resource-homepage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+      </svg>
+      <table id="publications" class="publications-table">
+        <tbody>
+          <tr id="conflict-aware-decoding" class="publication-featured" data-tags="knowledge,context">
+            <td class="paper-media">
+              <button type="button" class="zoom-figure" aria-label="Enlarge conflict-aware-decoding figure">
+                <img src="papers/conflict-aware-decoding.png" alt="How context weight affects correction and resistance to misleading evidence">
+                <span aria-hidden="true">⤢</span>
+              </button>
+            </td>
+            <td>
+              <a class="paper-title" href="https://arxiv.org/abs/2606.10298" target="_blank" rel="noopener noreferrer"><papertitle>From Context-Aware to Conflict-Aware: Generalizing Contrastive Decoding for Knowledge Conflict in LLMs</papertitle></a>
+              <span class="venue-badge accepted">AAAI 2027 (Main)</span>
+              <br>
+              <strong class="profile-author"><img src="bio.jpg" width="15" height="15" alt="">Runze Jiang</strong>, Taiqiang Wu, Yan Wang, Bingyu Zhu*, Longtao Huang
+              <br>
+              <a href="https://arxiv.org/abs/2606.10298" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              /
+              <a href="https://github.com/keith-Jiang/Conflict-Aware-Decoding" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
+              <p>Conflict-aware contrastive decoding and adaptive regime routing for knowledge conflicts in LLMs.</p>
+            </td>
+          </tr>
+
+          <tr id="lingua-graph" data-tags="knowledge,structure">
+            <td class="paper-media">
+              <button type="button" class="zoom-figure" aria-label="Enlarge lingua-graph figure">
+                <img src="papers/lingua-graph.png" alt="Lingua-Graph model for structured language analysis">
+                <span aria-hidden="true">⤢</span>
+              </button>
+            </td>
+            <td>
+              <a class="paper-title" href="https://aclanthology.org/2026.acl-long.1129/" target="_blank" rel="noopener noreferrer"><papertitle>Lingua-Graph: A Unified Representation of Cross-Task Common Substructures for Analytic Language Processing</papertitle></a>
+              <span class="venue-badge accepted">ACL 2026 (Main)</span>
+              <br>
+              Mingming Sun, <strong class="profile-author"><img src="bio.jpg" width="15" height="15" alt="">Runze Jiang</strong>, Zhu Zhangchenxi, Minlong Peng, Yunfeng Cai
+              <br>
+              <a href="https://aclanthology.org/2026.acl-long.1129/" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              /
+              <a href="https://github.com/rudaoshi/Lingua" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
+              <p>A unified graph representation for cross-task analytic language processing and Open Information Extraction.</p>
+            </td>
+          </tr>
+
+          <tr id="organizational-intelligence" data-tags="agents,context">
+            <td class="paper-media">
+              <button type="button" class="zoom-figure" aria-label="Enlarge organizational-intelligence figure">
+                <img src="papers/organizational-intelligence.png" alt="Framework for organizational intelligence">
+                <span aria-hidden="true">⤢</span>
+              </button>
+            </td>
+            <td>
+              <a class="paper-title" href="https://www.preprints.org/manuscript/202612.0462/v1" target="_blank" rel="noopener noreferrer"><papertitle>From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</papertitle></a>
+              <span class="venue-badge">Preprint</span>
+              <br>
+              Xuekun Zhang, Yu Mi, Yan Wang, Yuzhou Chen, Yifan Zhu, Zhixuan Chu, <strong class="profile-author"><img src="bio.jpg" width="15" height="15" alt="">Runze Jiang</strong>, Yichen Sun, Qirui Liu, Licheng Pan, Han Zheng, Boxuan Wang, Yabo Chen, Long Ma, Cheng Deng, Zhizhi Peng, Shuaike Dong, Liu Yang, Zhujun Xue, Boran Jin, Zhen Wang, Yitong Yang, Zhen Bi, Dongyuan Li, Bingyu Zhu, Longtao Huang, Kui Ren
+              <br>
+              <a href="https://www.preprints.org/manuscript/202612.0462/v1" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              /
+              <a href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Reading List</a>
+              /
+              <a href="https://organizational-intelligence.github.io/?lang=en#top" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-homepage"/></svg>Project</a>
+              <p>A unified CMWE framework for organizational intelligence, covering organizational context grounding, modeling, work patterns, evolution, and system-level quality evaluation.</p>
+            </td>
+          </tr>
+
+          <tr id="recursive-knowledge-improvement" class="publication-featured" data-tags="knowledge">
+            <td class="paper-media">
+              <button type="button" class="zoom-figure" aria-label="Enlarge the Weakness Localization Is Not Enough figure">
+                <img src="papers/recursive-knowledge-improvement.png" width="1228" height="706" loading="lazy" alt="How knowledge state estimates guide intervention selection and recursive knowledge improvement">
+                <span aria-hidden="true">⤢</span>
+              </button>
+            </td>
+            <td>
+              <a class="paper-title" href="https://arxiv.org/abs/2610.36811" target="_blank" rel="noopener noreferrer"><papertitle>Weakness Localization Is Not Enough: State-Aware Recursive Knowledge Improvement for Large Language Models</papertitle></a>
+              <span class="venue-badge">Preprint</span>
+              <br>
+              <strong class="profile-author"><img src="bio.jpg" width="15" height="15" alt="">Runze Jiang</strong>, Yan Wang, Boran Jin, Bingyu Zhu, Longtao Huang
+              <br>
+              <a href="https://arxiv.org/abs/2610.36811" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              <p>State-aware recursive knowledge improvement through sequential diagnosis and targeted intervention.</p>
+            </td>
+          </tr>
+
+          <tr class="publication-toggle-row" id="publicationToggleRow">
+            <td colspan="2">
+              <button class="publication-list-toggle list-toggle" id="publicationToggle" type="button" aria-expanded="false" aria-controls="publications" hidden></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <script>
+        (function() {
+          var rows = document.querySelectorAll('.publications-table tr[data-tags]');
+
+          rows.forEach(function(row, index) {
+            var title = row.querySelector('papertitle');
+            if (!title) return;
+
+            var titleContainer = title.closest('a') || title;
+            var firstBreak = titleContainer.nextElementSibling;
+            if (firstBreak?.classList.contains('venue-badge')) firstBreak = firstBreak.nextElementSibling;
+            if (!firstBreak || firstBreak.tagName !== 'BR') return;
+
+            var lastBreak = firstBreak.nextElementSibling;
+            while (lastBreak && lastBreak.tagName !== 'BR') {
+              lastBreak = lastBreak.nextElementSibling;
+            }
+            if (!lastBreak) return;
+
+            var authorNodes = [];
+            var node = firstBreak.nextSibling;
+            while (node && node !== lastBreak) {
+              authorNodes.push(node);
+              node = node.nextSibling;
+            }
+
+            var shell = document.createElement('div');
+            shell.className = 'publication-authors-shell';
+            var authors = document.createElement('div');
+            authors.className = 'publication-authors';
+            authors.id = 'publication-authors-' + index;
+            authorNodes.forEach(function(authorNode) {
+              authors.appendChild(authorNode);
+            });
+
+            var toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'publication-authors-toggle';
+            toggle.textContent = '▶';
+            toggle.setAttribute('aria-controls', authors.id);
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Expand author list');
+            toggle.title = 'Expand author list';
+
+            shell.appendChild(authors);
+            shell.appendChild(toggle);
+            firstBreak.parentNode.insertBefore(shell, firstBreak);
+            firstBreak.remove();
+            lastBreak.remove();
+
+            toggle.addEventListener('click', function() {
+              var expanded = shell.classList.toggle('expanded');
+              toggle.textContent = expanded ? '▼' : '▶';
+              toggle.setAttribute('aria-expanded', String(expanded));
+              toggle.setAttribute('aria-label', expanded ? 'Collapse author list' : 'Expand author list');
+              toggle.title = expanded ? 'Collapse author list' : 'Expand author list';
+            });
+          });
+
+          function updateAuthorToggles() {
+            document.querySelectorAll('.publication-authors-shell').forEach(function(shell) {
+              var authors = shell.querySelector('.publication-authors');
+              var toggle = shell.querySelector('.publication-authors-toggle');
+              var wasExpanded = shell.classList.contains('expanded');
+              if (wasExpanded) shell.classList.remove('expanded');
+              var hasOverflow = authors.scrollHeight > authors.clientHeight + 1;
+              if (wasExpanded) shell.classList.add('expanded');
+              toggle.hidden = !hasOverflow;
+            });
+          }
+
+          updateAuthorToggles();
+          document.addEventListener("papers-changed", updateAuthorToggles);
+          var resizeFrame;
+          window.addEventListener('resize', function() {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(updateAuthorToggles);
+          }, { passive: true });
+        })();
+      </script>
+    </section>
+
+    <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="experience-list" id="experience-list">
+        <li class="experience-item">
+          <img class="experience-logo" src="aaig-logo.png" alt="" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a data-site-preview href="https://s.alibaba.com/aaig" target="_blank" rel="noopener noreferrer" style="font:inherit">Alibaba Group</a></h3>
+              <span class="experience-date"><time datetime="2026-01">2026.01</time> - <span class="experience-current">Present</span></span>
+            </div>
+            <p class="experience-role">
+              <span>AI Safety &amp; Governance Research Intern</span>
+            </p>
+            <div class="experience-outputs">Alibaba Artificial Intelligence Governance Laboratory (AAIG), Alibaba Security</div>
+          </div>
+        </li>
+        <li class="experience-item">
+          <img class="experience-logo" src="pku-logo.png" alt="" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a data-site-preview href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="font:inherit">Peking University</a></h3>
+              <span class="experience-date"><time datetime="2025">2025</time> - <span class="experience-current">Present</span></span>
+            </div>
+            <p class="experience-role">
+              <span>M.Sc. in Data Science, School of Mathematical Sciences</span>
+              <span class="experience-mentor">Advised by <a href="http://im.pku.edu.cn/szll/xxzzyxxsjyjs/hwb/index.htm">Prof. Wenbin Huang</a></span>
+            </p>
+          </div>
+        </li>
+        <li class="experience-item">
+          <img class="experience-logo" src="bimsa-logo.png" alt="" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a data-site-preview href="https://qingyan-qlab.github.io/" target="_blank" rel="noopener noreferrer" style="font:inherit">Q-Lab, BIMSA</a></h3>
+              <span class="experience-date"><time datetime="2025-03">2025.03</time> - <time datetime="2025-09">2025.09</time></span>
+            </div>
+            <p class="experience-role">
+              <span>Research Intern, LLMs &amp; Open Information Extraction</span>
+              <span class="experience-mentor">Advised by Mingming Sun</span>
+            </p>
+          </div>
+        </li>
+        <li class="experience-item">
+          <img class="experience-logo" src="dut-logo.png" alt="" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a data-site-preview href="https://www.dlut.edu.cn/" target="_blank" rel="noopener noreferrer" style="font:inherit">Dalian University of Technology</a></h3>
+              <span class="experience-date"><time datetime="2021">2021</time> - <time datetime="2025">2025</time></span>
+            </div>
+            <p class="experience-role">
+              <span>BSc in Mathematics and Applied Mathematics</span>
+              <span class="experience-mentor">GPA 91.01/100 · Rank 1/61</span>
+            </p>
+          </div>
+        </li>
+      </ol>
+      <button type="button" id="more-experience" class="list-toggle" aria-expanded="false" aria-controls="experience-list" hidden>Show more experiences</button>
+    </section>
+
+    <section id="projects" class="reading-section">
+      <h2 id="projects-heading">Projects</h2>
+      <ul id="project-list">
+        <li data-pinned>
+          <a href="https://github.com/ANative-Lab/EvoAgentX" target="_blank" rel="noopener noreferrer">
+            <span>EvoAgentX</span>
+            <small><img src="EAX-logo.svg" width="20" height="20" alt="" loading="lazy" decoding="async">ANative-Lab</small>
+            <span class="stars">☆ 3,449</span>
+            <span class="external" aria-hidden="true">↗</span>
+          </a>
+          <p class="project-description">EvoAgentX is a self-evolving multi-agent framework for HowOne AI. From September 2025 to January 2026, I worked on automated workflow generation, evolution algorithms, and tool integration.</p>
+        </li>
+      </ul>
+      <button type="button" id="more-projects" class="list-toggle" aria-expanded="false" aria-controls="project-list" hidden>Show all projects</button>
+    </section>
+    <dialog id="figure-view" aria-label="Publication figure">
+      <button type="button" aria-label="Close figure">×</button>
+      <img alt="">
+    </dialog>
+    <section id="blogs" class="page-section" aria-labelledby="blog-title">
+      <div class="section-line">
+        <h2 id="blog-title">Blogs</h2>
+        <a href="blogs/">All blogs ↗</a>
+      </div>
+      <div class="tag-filter" id="blogFilter" role="group" aria-label="Filter blog posts" aria-controls="blog-list">
+        <button type="button" class="tag-btn active" data-tag="all">All</button>
+        <button type="button" class="tag-btn" data-tag="rag">RAG systems</button>
+      </div>
+      <dl class="service-list" id="blog-list">
+        <div class="service-row" data-tags="rag">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            RAG systems
+          </dt>
+          <dd>
+            <a href="blogs/bm25-sparse-retrieval/">Lesson 01: BM25 Sparse Retrieval</a>
+            <time datetime="2026-11-21">Nov. 2026</time>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="awards" class="page-section" aria-labelledby="awards-title">
+      <h2 id="awards-title">Awards and Honors</h2>
+      <ul tabindex="0" aria-labelledby="awards-title">
+        <li><time datetime="2025">2025</time><span><span class="award-icon" aria-hidden="true">🎓</span>Outstanding Graduate of Liaoning Province, China</span></li>
+        <li><time datetime="2023">2023</time><span><span class="award-icon" aria-hidden="true">🏅</span>National Scholarship</span></li>
+        <li><time datetime="2023">2023</time><span><span class="award-icon" aria-hidden="true">🥈</span>Kaggle Silver Medal (Top 5%) in Optiver - Trading at the Close</span></li>
+        <li><time datetime="2022">2022</time><span><span class="award-icon" aria-hidden="true">🏅</span>Taoli Bread Alumni Scholarship</span></li>
+        <li><time datetime="2022">2022–2025</time><span><span class="award-icon" aria-hidden="true">🏅</span>Academic Excellence Scholarship</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="mountain-footer" id="vision" aria-labelledby="vision-heading">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <canvas class="vision-planet" width="184" height="184" aria-hidden="true"></canvas>
+        <h2 id="vision-heading">Toward Human-Like AI</h2>
+        <p class="mountain-sub">Language is the world.</p>
+        <p class="vision-contact">
+          <span>Runze Jiang · <span lang="zh">姜润泽</span></span>
+          <a href="mailto:keith.jiang10@gmail.com">keith.jiang10@gmail.com</a>
+        </p>
+        <p class="mountain-footnote">
+          <span>Last updated <!-- LAST_UPDATED_START -->December 15, 2026<!-- LAST_UPDATED_END --></span>
+          <span class="mountain-template">Template by <a href="https://github.com/w-r-s/w-r-s.github.io">w-r-s</a></span>
+        </p>
+      </div>
+    </div>
+    <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </footer>
+
+  <div id="toast" class="toast-message">✅复制完成</div>
+
+  <dialog id="pdfModal" aria-labelledby="pdfModalTitle">
+    <header>
+      <span id="pdfModalTitle">Runze Jiang · CV</span>
+      <a href="cv/" target="_blank" rel="noopener noreferrer">Open CV</a>
+      <button type="button" id="pdfModalClose" aria-label="Close preview" autofocus>&times;</button>
+    </header>
+    <iframe id="pdfModalFrame" title="Runze Jiang · CV"></iframe>
+  </dialog>
+
+  <script>
+    (() => {
+      const modal = document.getElementById('pdfModal');
+      const frame = document.getElementById('pdfModalFrame');
+      const opener = document.querySelector('a[aria-controls="pdfModal"]');
+      opener.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        frame.src = opener.href + '?preview=3';
+        modal.showModal();
+      });
+      document.getElementById('pdfModalClose').onclick = () => modal.close();
+      modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+      });
+      modal.addEventListener('close', () => frame.removeAttribute('src'));
+      frame.addEventListener('load', () => {
+        frame.contentDocument?.addEventListener('keydown', event => {
+          if (event.key === 'Escape') modal.close();
+        });
+      });
+    })();
+  </script>
+  <script src="assets/vision.js?v=1"></script>
+  <script src="assets/academic-glass.js?v=20261215-18"></script>
+</body>
+</html>

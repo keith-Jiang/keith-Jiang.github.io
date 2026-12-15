@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+  <style>
+    svg {color:#181818}
+    @media (prefers-color-scheme:dark) {svg {color:#f3f3f2}}
+  </style>
+  <defs>
+    <mask id="rim">
+      <rect width="54" height="54" fill="white"/>
+      <path d="M4 27a23 8 0 0 0 46 0" fill="none" stroke="black" stroke-width="8"/>
+    </mask>
+  </defs>
+  <g transform="rotate(-27.5 27 27)">
+    <g mask="url(#rim)">
+      <path d="M4 27a23 8 0 0 1 46 0" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <circle cx="27" cy="27" r="15" fill="currentColor"/>
+    </g>
+    <path d="M4 27a23 8 0 0 0 46 0" stroke="currentColor" stroke-width="3" fill="none"/>
+  </g>
+  <path transform="translate(46 22) scale(1.6)" fill="#e9a409" d="M0 -4.6 Q1 -1.1 4.3 0 Q1 1.1 0 4.6 Q-1 1.1 -4.3 0 Q-1 -1.1 0 -4.6Z"/>
+</svg>

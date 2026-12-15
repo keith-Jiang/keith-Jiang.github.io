@@ -1,0 +1,59 @@
+/* The résumé is a text document both in the preview and on its own. */
+:root {--ink:#171717;--muted:#454545;--link:#1d4262;--paper:white;color-scheme:light}
+@media screen {
+  :root[data-theme="dark"] {--ink:#f4f4f2;--muted:#c7c7c7;--link:#acd7fe;--paper:#151515;color-scheme:dark}
+  body {isolation:isolate}
+  #constellation-sky {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.46}
+}
+@media print, (forced-colors: active) {#constellation-sky {display:none}}
+html[lang="en"] .zh,html[lang="zh"] .en,.embedded .cv-tools a {display:none}
+body {
+  background:var(--paper);color:var(--ink);max-width:760px;margin:auto;
+  padding:20px clamp(20px,5vw,52px) 48px;
+  font:16px/1.45 Georgia,"Times New Roman","Songti SC","STSong",serif;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.cv-tools {display:flex;align-items:center;justify-content:flex-end;gap:18px;font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
+.cv-tools button {padding:4px 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.cv-tools a {margin-right:auto}
+a {color:inherit;text-decoration:none;text-underline-offset:.15em}
+button:hover,a:hover {text-decoration:underline}
+header {text-align:center;margin:14px 0 24px}
+h1 {margin:0;font-size:2em;line-height:1.2;letter-spacing:-.02em}
+h1:lang(zh) {letter-spacing:.12em}
+.cv-contact {display:flex;justify-content:center;gap:3px 20px;flex-wrap:wrap;margin-top:7px;font-size:.93em;color:var(--muted)}
+h2 {font-size:1.18em;font-variant:small-caps;letter-spacing:.025em;border-bottom:1px solid currentColor;margin:1.25em 0 .45em;padding-bottom:.12em}
+h2:lang(zh) {font-size:1.08em;letter-spacing:.08em}
+h3 {font-size:1.02em;margin:0;line-height:1.38}
+p {margin:2px 0 0}
+p a {color:var(--link)}
+ul,ol {padding:0;margin:0;list-style:none}
+li+li {margin-top:.85em}
+.cv-line {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 16px}
+.cv-date {white-space:nowrap;color:var(--muted);font-size:.94em}
+.cv-entry p+p,.cv-papers p {color:var(--muted);font-size:.95em}
+.cv-interests {text-wrap:pretty}
+.cv-papers {list-style:decimal;padding-left:1.45em}
+.cv-papers h3 {font-size:1em}
+.cv-papers strong {color:var(--ink)}
+.cv-venue {font-style:italic}
+.cv-awards li {display:grid;grid-template-columns:6em minmax(0,1fr);align-items:baseline}
+.cv-awards li+li {margin-top:4px}
+@media screen and (max-width:560px) {
+  body {font-size:15px;padding:12px 18px 28px}
+  .cv-tools {gap:15px}
+  .cv-line {flex-direction:column}
+  .cv-contact {gap:1px 12px}
+  header {margin:8px 0 18px}
+  h1 {font-size:1.8em}
+}
+@media print {
+  @page {margin:15mm}
+  body {max-width:none;margin:0;padding:0;font-size:10.5pt;line-height:1.36}
+  .cv-tools {display:none}
+  header {margin-top:0}
+  a {color:inherit}
+  h2,h3 {break-after:avoid}
+  li {break-inside:avoid}
+  .cv-section:has(#papers) {break-before:page}
+}
