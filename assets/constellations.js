@@ -383,7 +383,7 @@
 
   // Keep one traveller along each margin, as in the original two-whale layout.
   const random = (lo,hi) => mix(lo,hi,Math.random());
-  const travellers = [
+  const travellers = canvas.dataset.sky === 'stars-only' ? [] : [
     {right:false, u:.11, v:random(.61,.76), heading:-PI/2, pace:.86, size:.96, front:31/259, margin:.59},
     {right:true, u:.89, v:random(.32,.49), heading:PI/2, pace:1.1, size:1.37, front:244/494, margin:.28}
   ];
@@ -603,6 +603,7 @@
 
   let lastW, lastH;
   function move(dt) {
+    if (!travellers.length) return;
     const base = min(255,w*.235,h*.26);
     for (const p of travellers) {
       p.time += dt*p.tempo;
@@ -731,6 +732,7 @@
     cancelAnimationFrame(frame);
     frame = last = 0;
     paused = document.hidden || staticPage.matches || !!document.querySelector('dialog[open]');
+    if (document.querySelector('#pdfModal[open]')) ctx.clearRect(0,0,w,h);
     trail.length = bursts.length = 0;
     for (const p of travellers) p.escape = null;
     colors = themes[root.dataset.theme === 'dark' ? 'dark' : 'light'];
