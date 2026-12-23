@@ -139,7 +139,7 @@
   setupList('research-heading', '#publications tr[data-tags]', 3, 'publication');
   setupList('experience', '.experience-item', 2, 'experience');
   setupList('projects', '#project-list > li', 5, 'project');
-  setupList('blogs', '#blog-list > .service-row');
+  setupList('blogs', '#blog-list > .service-row', 3, 'blog post');
   const image = dialog.querySelector('img');
   document.querySelectorAll('.zoom-figure').forEach(button => {
     button.onclick = () => {

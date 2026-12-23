@@ -57,7 +57,7 @@
               <rect x="3" y="5" width="18" height="14" rx="2"></rect>
               <path d="m3 7 9 6 9-6"></path>
             </svg></a>
-          <a aria-label="CV" data-hint="CV" href="cv/" aria-haspopup="dialog" aria-controls="pdfModal">
+          <a aria-label="CV" data-hint="CV" href="cv/?v=4" aria-haspopup="dialog" aria-controls="pdfModal">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
               <path d="M14 2v6h6"></path>
@@ -525,9 +525,13 @@
       </div>
       <div class="tag-filter" id="blogFilter" role="group" aria-label="Filter blog posts" aria-controls="blog-list">
         <button type="button" class="tag-btn active" data-tag="all">All</button>
+        <!-- BLOG_TAGS_START -->
         <button type="button" class="tag-btn" data-tag="rag">RAG systems</button>
+        <button type="button" class="tag-btn" data-tag="rl">Reinforcement learning</button>
+        <!-- BLOG_TAGS_END -->
       </div>
       <dl class="service-list" id="blog-list">
+        <!-- BLOG_POSTS_START -->
         <div class="service-row" data-tags="rag">
           <dt>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
@@ -538,7 +542,144 @@
             <time datetime="2026-11-21">Nov. 2026</time>
           </dd>
         </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/basics/">01. Reinforcement Learning Basics</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/bellman-equation/">02. State Value and the Bellman Equation</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/bellman-optimality/">03. The Bellman Optimality Equation</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/value-and-policy-iteration/">04. Value Iteration and Policy Iteration</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/monte-carlo/">05. Monte Carlo Methods</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/stochastic-approximation/">06. Stochastic Approximation</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/temporal-difference/">07. Temporal-Difference Methods</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/value-function-approximation/">08. Value Function Approximation</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/policy-gradient/">09. Policy Gradient Methods</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/ppo/">Proximal Policy Optimization (PPO)</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/dpo/">Direct Preference Optimization (DPO)</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/grpo/">Group Relative Policy Optimization (GRPO)</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/importance-sampling/">Importance Sampling</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/kl-divergence/">KL Divergence in LLM Training</a>
+          </dd>
+        </div>
+        <div class="service-row" data-tags="rl">
+          <dt>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+            Reinforcement learning
+          </dt>
+          <dd>
+            <a href="blogs/llm-rl/ppo-clipping/">PPO Clipping</a>
+          </dd>
+        </div>
+        <!-- BLOG_POSTS_END -->
       </dl>
+      <button type="button" id="more-blogs" class="list-toggle" aria-expanded="false" aria-controls="blog-list" hidden>Show more blog posts</button>
     </section>
 
     <section id="awards" class="page-section" aria-labelledby="awards-title">
@@ -587,7 +728,7 @@
   <dialog id="pdfModal" aria-labelledby="pdfModalTitle">
     <header>
       <span id="pdfModalTitle">Runze Jiang · CV</span>
-      <a href="cv/" target="_blank" rel="noopener noreferrer">Open CV</a>
+      <a href="cv/?v=4" target="_blank" rel="noopener noreferrer">Open CV</a>
       <button type="button" id="pdfModalClose" aria-label="Close preview" autofocus>&times;</button>
     </header>
     <iframe id="pdfModalFrame" title="Runze Jiang · CV"></iframe>
@@ -601,7 +742,7 @@
       opener.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        frame.src = opener.href + '?preview=3';
+        frame.src = opener.href;
         modal.showModal();
       });
       document.getElementById('pdfModalClose').onclick = () => modal.close();
@@ -617,6 +758,6 @@
     })();
   </script>
   <script src="assets/vision.js?v=1"></script>
-  <script src="assets/academic-glass.js?v=20261215-18"></script>
+  <script src="assets/academic-glass.js?v=20261215-19"></script>
 </body>
 </html>

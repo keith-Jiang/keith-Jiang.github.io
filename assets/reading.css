@@ -121,6 +121,8 @@ html[lang="en"] .zh, html[lang="zh"] .en {display:none!important}
 .article-outline a {font-size:14px}
 .post-body {font:400 16px/1.9 var(--site-font);color:var(--secondary)}
 .post-body p,.post-body li {font:inherit}
+.post-body img {max-width:100%;height:auto}
+.post-body [id] {scroll-margin-top:100px}
 #academic-content .post-body h2 {font-size:25px;letter-spacing:0;font-weight:550;margin:40px 0 20px}
 .post-body h3 {font-size:19px;line-height:1.45;font-weight:550;color:var(--ink);margin:32px 0 13px}
 .post-body :is(ul,ol) {padding-inline-start:1.6em}
