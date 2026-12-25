@@ -75,20 +75,18 @@ html[lang="en"] .zh, html[lang="zh"] .en {display:none!important}
 
 /* Blog archive */
 #archive-posts {margin:0;list-style:none;padding:0}
-#archive-posts li {position:relative;display:grid;grid-template-columns:max-content 1fr auto;gap:26px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
-.entry-date {display:grid;gap:6px;padding-top:4px;color:var(--muted);font:13px/1.55 ui-monospace,monospace}
-.duration {font:400 13px/1.5 var(--site-font)}
-#archive-posts li h2,#archive-posts h2 a {font:550 21px/1.35 var(--site-font);letter-spacing:-.02em}
+#archive-posts li {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start;padding:17px 0;border-bottom:1px solid var(--line)}
+#archive-posts li h2 {font:600 17px/1.4 var(--site-font);letter-spacing:-.02em;overflow-wrap:anywhere}
+#academic-content #archive-posts h2 a[href] {font:inherit;color:var(--ink);text-decoration:none}
+#academic-content #archive-posts h2 a[href]:is(:hover,:focus-visible) {text-decoration:underline 1px}
 #archive-posts h2 a::after {content:"";position:absolute;inset:0}
-#archive-posts p {margin:6px 0 0;max-width:60ch;line-height:1.65;color:var(--secondary)}
-.post-arrow {color:var(--link);font-size:22px;line-height:1.25;transition:transform .22s var(--ease)}
+#archive-posts .entry-summary {margin:6px 0 0;max-width:68ch;color:var(--secondary);font-size:14px;line-height:1.6}
+#archive-posts .entry-meta {margin:6px 0 0;color:var(--muted);font:400 13px/1.55 var(--site-font)}
+.post-arrow {color:var(--link);font-size:18px;line-height:1.4;transition:transform .22s var(--ease)}
 #archive-posts li:is(:hover,:focus-within) .post-arrow {transform:translate(2px,-2px)}
 #no-posts {display:flex;align-items:center;gap:14px;padding:24px 0;color:var(--secondary)}
 @media(max-width:600px) {
-  #archive-posts li {grid-template-columns:1fr auto;gap:6px 12px;padding:20px 0}
-  #archive-posts li h2,#archive-posts h2 a {font-size:19px}
-  .entry-date {display:flex;gap:14px;grid-column:1/-1;padding:0}
-  .post-arrow {font-size:18px}
+  #archive-posts li {gap:12px}
 }
 
 /* Full paper list */
@@ -113,7 +111,9 @@ html[lang="en"] .zh, html[lang="zh"] .en {display:none!important}
 
 /* Article typography and locally typeset mathematics */
 .post-page #academic-content {max-width:740px!important}
-.post-page h1 {margin-top:18px}
+.post-page .doc-bar {align-items:flex-start}
+.post-page .doc-bar h1 {overflow-wrap:anywhere}
+.post-page .doc-bar .doc-tool {flex-shrink:0}
 .byline {gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:18px}
 .byline a {display:flex;align-items:center;gap:7px;font-size:14px}
 .byline img {border-radius:50%}

@@ -16,8 +16,8 @@ const posts = JSON.parse(read(resolve(blogs, 'posts.json')));
 const template = read(resolve(site, 'scripts/post-template.html'));
 const archivePath = resolve(blogs, 'index.html');
 const topics = {
-  rag: ['RAG systems', 'RAG systems'],
-  rl: ['Reinforcement learning', '强化学习'],
+  rag: ['RAG', 'RAG'],
+  rl: ['RL', '强化学习'],
 };
 const md = new MarkdownIt({ html: true, linkify: true }).use(katex, {
   delimiters: 'all', mathFence: true, strict: 'ignore', throwOnError: true,
@@ -140,7 +140,7 @@ function dateLabel(date, monthOnly = false) {
   return `<time datetime="${escape(date)}">${monthOnly ? `${monthLabel} ${year}` : bilingual([en, zh])}</time>`;
 }
 
-const duration = (minutes, className = '') => minutes ? `<span${className ? ` class="${className}"` : ''}>${bilingual([`${minutes} min`, `${minutes} 分钟`])}</span>` : '';
+const duration = minutes => minutes ? `<span>${bilingual([`${minutes} min`, `${minutes} 分钟`])}</span>` : '';
 const summary = (text, className = '') => text ? `<p${className ? ` class="${className}"` : ''}>${bilingual(text)}</p>` : '';
 const readingTimes = new Map();
 for (const post of posts) {
@@ -186,10 +186,10 @@ archive = replaceSection(archive, 'YEARS', [...new Set(posts.filter(post => post
   .map(year => `<option value="${year}">${year}</option>`));
 archive = replaceSection(archive, 'POSTS', posts.flatMap(post => [
   `<li data-tags="${post.tag}" data-year="${post.date?.slice(0, 4) ?? ''}" data-author="Runze Jiang 姜润泽">`,
-  `  <div class="entry-date">${dateLabel(post.date) || bilingual(topics[post.tag])}${duration(readingTimes.get(post.slug), 'duration')}</div>`,
   '  <div>',
   `    <h2><a href="${post.slug}/">${bilingual(post.title)}</a></h2>`,
-  ...(post.summary ? [`    ${summary(post.summary)}`] : []),
+  ...(post.summary ? [`    ${summary(post.summary, 'entry-summary')}`] : []),
+  `    <p class="entry-meta">${[duration(readingTimes.get(post.slug)), dateLabel(post.date)].filter(Boolean).join(' <span aria-hidden="true">·</span> ')}</p>`,
   '  </div>',
   '  <span class="post-arrow" aria-hidden="true">↗</span>',
   '</li>',

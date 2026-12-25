@@ -28,6 +28,39 @@ test('静态构建从 Markdown 生成文章和归档，重复构建不改动产�
   assert.doesNotMatch(archive, /申博整理|3\.3\.0_RL_Basics/);
 });
 
+test('博客归档不显示页首导语', () => {
+  const archive = read('blogs/index.html');
+  const header = archive.match(/<header class="doc-head">([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header);
+  assert.doesNotMatch(header, /class="doc-summary"/);
+});
+
+test('博客分类在首页和归档使用 RAG 与 RL 短标签', () => {
+  const home = read('index.html');
+  const archive = read('blogs/index.html');
+  for (const [tag, label] of [['rag', 'RAG'], ['rl', 'RL']]) {
+    assert.ok(home.includes(`data-tag="${tag}">${label}</button>`), tag);
+    assert.ok(archive.includes(`data-tag="${tag}" aria-pressed="false"><span class="en">${label}</span>`), tag);
+  }
+});
+
+test('博客归档从标题开始，在摘要下显示阅读时间和已有的发表日期', () => {
+  const posts = JSON.parse(read('blogs/posts.json'));
+  const rows = [...read('blogs/index.html').matchAll(/<li data-tags="[^"]+"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(rows.length, posts.length);
+  for (const [index, post] of posts.entries()) {
+    const row = rows[index][1];
+    assert.match(row, /^\s*<div>\s*<h2><a /, post.slug);
+    assert.ok(row.includes(`href="${post.slug}/"`), post.slug);
+    const meta = row.match(/<p class="entry-meta">([^\n]+)<\/p>/)?.[1];
+    assert.ok(meta, post.slug);
+    if (post.summary) assert.ok(row.indexOf('</p>') < row.indexOf('class="entry-meta"'), post.slug);
+    assert.match(meta, /<span class="en">[1-9]\d* min<\/span><span class="zh">[1-9]\d* 分钟<\/span>/, post.slug);
+    if (post.date) assert.ok(meta.includes(`<time datetime="${post.date}">`), post.slug);
+    else assert.doesNotMatch(meta, /<time\b|aria-hidden="true"/, post.slug);
+  }
+});
+
 test('首页用 BM25 的筛选标签和列表行显示全部文章', () => {
   const posts = JSON.parse(read('blogs/posts.json'));
   const section = read('index.html').match(/<section id="blogs"[\s\S]*?<\/section>/)?.[0];
@@ -67,11 +100,27 @@ test('博客和论文页使用与 CV 相同的纯星点背景，首页保留完�
   assert.doesNotMatch(read('index.html'), starsOnly);
 });
 
+test('博客文章页先显示标题，阅读时间和已有日期位于标题下方', () => {
+  for (const post of JSON.parse(read('blogs/posts.json'))) {
+    const page = read(`blogs/${post.slug}/index.html`);
+    const header = page.match(/<article>\s*<header class="doc-head">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(header, post.slug);
+    assert.match(header, /^\s*<div class="doc-bar">\s*<h1>/, post.slug);
+    assert.doesNotMatch(header, /class="back-link"/, post.slug);
+    const byline = header.match(/<div class="byline">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(byline, post.slug);
+    assert.match(byline, /<span class="en">[1-9]\d* min<\/span>/, post.slug);
+    if (post.date) assert.ok(byline.includes(`<time datetime="${post.date}">`), post.slug);
+    else assert.doesNotMatch(byline, /<time\b/, post.slug);
+    assert.match(page, /<footer class="post-end">\s*<a class="back-link"/, post.slug);
+  }
+});
+
 test('RL 文章像 BM25 一样显示双语摘要、阅读时间和一级章节目录', () => {
   const posts = JSON.parse(read('blogs/posts.json'));
   for (const post of posts.filter(post => post.tag === 'rl')) {
     const page = read(`blogs/${post.slug}/index.html`);
-    assert.match(page, /<h1>[^\n]+<\/h1>\s*<p class="doc-summary"><span class="en">[^<]+<\/span><span class="zh">[^<]+<\/span><\/p>\s*<div class="byline">/, post.slug);
+    assert.match(page, /<p class="doc-summary"><span class="en">[^<]+<\/span><span class="zh">[^<]+<\/span><\/p>\s*<div class="byline">/, post.slug);
     const byline = page.match(/<div class="byline">([\s\S]*?)<\/div>/)[1];
     assert.match(byline, /<span class="en">[1-9]\d* min<\/span><span class="zh">[1-9]\d* 分钟<\/span>/, post.slug);
     if (!post.date) assert.doesNotMatch(byline, /<time\b/);
