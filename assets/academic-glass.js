@@ -16,6 +16,16 @@
       surface.style.setProperty('--shine-y', (event.clientY - rect.top) + 'px');
     });
   }
+  const rimRows = '#publications tr[data-tags],#archive-posts > li';
+  document.querySelector('#academic-content')?.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const row = event.target.closest(`${rimRows},.news-entry,.experience-item,#project-list li,.service-row`);
+    if (!row) return;
+    const rect = row.getBoundingClientRect();
+    const rim = row.matches(rimRows);
+    row.style.setProperty('--light', (event.clientX - rect.left + (rim ? 14 : 0)) + 'px');
+    if (rim) row.style.setProperty('--light-y', (event.clientY - rect.top - 3) + 'px');
+  });
   const key = document.querySelector('.paper-key');
   if (key && !reduced.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -151,15 +161,6 @@
   });
   dialog.querySelector('button').onclick = () => dialog.close();
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-  document.querySelector('#academic-content').addEventListener('pointermove', event => {
-    if (motion.matches || event.pointerType !== 'mouse') return;
-    const row = event.target.closest('.news-entry,.experience-item,#project-list li,.service-row,tr[data-tags]');
-    if (!row) return;
-    const rect = row.getBoundingClientRect();
-    const paper = row.matches('tr[data-tags]');
-    row.style.setProperty('--light', (event.clientX - rect.left + (paper ? 14 : 0)) + 'px');
-    if (paper) row.style.setProperty('--light-y', (event.clientY - rect.top - 3) + 'px');
-  });
 })();
 
 // Tilt the globe's equator independently of the star's orbit.

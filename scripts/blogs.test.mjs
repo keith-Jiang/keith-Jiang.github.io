@@ -61,6 +61,14 @@ test('博客归档从标题开始，在摘要下显示阅读时间和已有的�
   }
 });
 
+test('博客归档与论文列表共用玻璃描边，未悬停时仍显示边框', () => {
+  const glass = read('assets/academic-glass.css');
+  const rimRules = [...glass.matchAll(/:is\(#publications tr\[data-tags\],\s*#archive-posts > li\)::after\s*\{([^}]+)\}/g)];
+  assert.ok(rimRules.some(([, rule]) => /opacity:var\(--row-rim-opacity,\s*0\)/.test(rule)), '博客归档没有复用论文列表的玻璃边框');
+  const reading = read('assets/reading.css');
+  assert.match(reading, /#archive-posts\s*\{[^}]*--row-rim-opacity:\s*(?:0?\.[1-9]\d*|1)\s*[;}]/);
+});
+
 test('首页用 BM25 的筛选标签和列表行显示全部文章', () => {
   const posts = JSON.parse(read('blogs/posts.json'));
   const section = read('index.html').match(/<section id="blogs"[\s\S]*?<\/section>/)?.[0];
