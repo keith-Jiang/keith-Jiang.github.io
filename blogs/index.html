@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://keith-jiang.github.io/bio.jpg">
   <link rel="icon" type="image/svg+xml" href="../images/icon/planet.svg">
   <link rel="preload" href="../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/academic-glass.css?v=20261215-16">
+  <link rel="stylesheet" href="../assets/academic-glass.css?v=20261215-17">
   <link rel="stylesheet" href="../assets/reading.css?v=10">
   <script>
     const root = document.documentElement;
@@ -84,15 +84,55 @@
         <!-- BLOG_POSTS_START -->
         <li data-tags="rag" data-year="2026" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="bm25-sparse-retrieval/"><span class="en">Lesson 01: BM25 Sparse Retrieval</span><span class="zh">第 01 课：BM25 稀疏召回</span></a></h2>
+            <h2><a href="bm25-sparse-retrieval/"><span class="en">Lesson 01: BM25 Sparse Retrieval</span><span class="zh">第 01 课：BM25 稀疏召回</span></a> <span class="entry-tag">RAG</span></h2>
             <p class="entry-summary"><span class="en">A complete walkthrough of BM25, from formulas and tokenization to chunking, offline indexing, and online Top-K retrieval.</span><span class="zh">从公式、分词、切块、离线索引到在线 Top-K 检索，完整拆解 BM25 的原理与实现。</span></p>
             <p class="entry-meta"><span><span class="en">30 min</span><span class="zh">30 分钟</span></span> <span aria-hidden="true">·</span> <time datetime="2026-11-21"><span class="en">Nov. 21, 2026</span><span class="zh">2026 年 11 月 21 日</span></time></p>
           </div>
           <span class="post-arrow" aria-hidden="true">↗</span>
         </li>
+        <li data-tags="rag" data-year="" data-author="Runze Jiang 姜润泽">
+          <div>
+            <h2><a href="hybrid-retrieval/"><span class="en">Lesson 04: Hybrid Retrieval</span><span class="zh">第 04 课：混合检索</span></a> <span class="entry-tag">RAG</span></h2>
+            <p class="entry-summary"><span class="en">Combine BM25 and dense retrieval with Reciprocal Rank Fusion, and see when better coverage comes at the expense of the first result.</span><span class="zh">手算并实现 RRF，理解如何融合 BM25 与稠密召回，以及为什么找得更全不等于第一条更好。</span></p>
+            <p class="entry-meta"><span><span class="en">6 min</span><span class="zh">6 分钟</span></span></p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li data-tags="rag" data-year="" data-author="Runze Jiang 姜润泽">
+          <div>
+            <h2><a href="query-processing/"><span class="en">Lesson 05: Query Processing</span><span class="zh">第 05 课：查询处理</span></a> <span class="entry-tag">RAG</span></h2>
+            <p class="entry-summary"><span class="en">Compare intent recognition, rewriting, expansion, and decomposition on a controlled retrieval example.</span><span class="zh">用同一道题拆解意图识别、改写、扩展与分解，观察哪些方法能找回遗漏证据。</span></p>
+            <p class="entry-meta"><span><span class="en">6 min</span><span class="zh">6 分钟</span></span></p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li data-tags="rag" data-year="" data-author="Runze Jiang 姜润泽">
+          <div>
+            <h2><a href="agentic-retrieval/"><span class="en">Lesson 06: Agentic Retrieval</span><span class="zh">第 06 课：多轮检索</span></a> <span class="entry-tag">RAG</span></h2>
+            <p class="entry-summary"><span class="en">Replay a search-and-read sequence to see how new evidence guides the next query and when to stop.</span><span class="zh">回放搜索、读页和补搜的过程，理解如何利用新线索决定下一轮查什么、何时停止。</span></p>
+            <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li data-tags="rag" data-year="" data-author="Runze Jiang 姜润泽">
+          <div>
+            <h2><a href="okf-wiki/"><span class="en">Lesson 07: OKF / LLM Wiki Navigation</span><span class="zh">第 07 课：OKF / LLM Wiki 知识导航</span></a> <span class="entry-tag">RAG</span></h2>
+            <p class="entry-summary"><span class="en">Build a tiny Markdown knowledge bundle and compare flat search with directory and link navigation.</span><span class="zh">用三个文档构建小型知识包，对比直接搜索与沿目录、链接定位证据。</span></p>
+            <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li data-tags="rag" data-year="" data-author="Runze Jiang 姜润泽">
+          <div>
+            <h2><a href="graphrag/"><span class="en">Lesson 08: GraphRAG</span><span class="zh">第 08 课：GraphRAG 图检索</span></a> <span class="entry-tag">RAG</span></h2>
+            <p class="entry-summary"><span class="en">Use a small graph to compare entity-centered Local Search with report-based Global Search.</span><span class="zh">用一张小图对照实体邻居检索与社区报告检索，理解 Local Search 和 Global Search 的区别。</span></p>
+            <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
+          </div>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/basics/"><span class="en">01. Reinforcement Learning Basics</span><span class="zh">01. 强化学习基本概念</span></a></h2>
+            <h2><a href="llm-rl/basics/"><span class="en">01. Reinforcement Learning Basics</span><span class="zh">01. 强化学习基本概念</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">From states, actions, and rewards to returns and Markov decision processes, with examples from language model training.</span><span class="zh">从状态、动作和奖励讲到回报与马尔可夫决策过程，并结合大模型训练举例。</span></p>
             <p class="entry-meta"><span><span class="en">6 min</span><span class="zh">6 分钟</span></span></p>
           </div>
@@ -100,7 +140,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/bellman-equation/"><span class="en">02. State Value and the Bellman Equation</span><span class="zh">02. 状态价值与贝尔曼方程</span></a></h2>
+            <h2><a href="llm-rl/bellman-equation/"><span class="en">02. State Value and the Bellman Equation</span><span class="zh">02. 状态价值与贝尔曼方程</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Derive state and action values from expected returns and see how the Bellman equation links values across states.</span><span class="zh">从期望回报推导状态价值与动作价值，理解贝尔曼方程如何把不同状态的价值联系起来。</span></p>
             <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
           </div>
@@ -108,7 +148,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/bellman-optimality/"><span class="en">03. The Bellman Optimality Equation</span><span class="zh">03. 最优状态价值与最优贝尔曼方程</span></a></h2>
+            <h2><a href="llm-rl/bellman-optimality/"><span class="en">03. The Bellman Optimality Equation</span><span class="zh">03. 最优状态价值与最优贝尔曼方程</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Connect optimal policies to optimal state values and use the contraction property to explain why the Bellman optimality equation has a unique solution.</span><span class="zh">建立最优策略与最优状态价值的关系，并用压缩映射解释贝尔曼最优方程为何有唯一解。</span></p>
             <p class="entry-meta"><span><span class="en">3 min</span><span class="zh">3 分钟</span></span></p>
           </div>
@@ -116,7 +156,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/value-and-policy-iteration/"><span class="en">04. Value Iteration and Policy Iteration</span><span class="zh">04. 值迭代与策略迭代</span></a></h2>
+            <h2><a href="llm-rl/value-and-policy-iteration/"><span class="en">04. Value Iteration and Policy Iteration</span><span class="zh">04. 值迭代与策略迭代</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Compare value iteration and policy iteration as two ways to solve the Bellman optimality equation.</span><span class="zh">对比值迭代与策略迭代这两种求解贝尔曼最优方程的方法。</span></p>
             <p class="entry-meta"><span><span class="en">3 min</span><span class="zh">3 分钟</span></span></p>
           </div>
@@ -124,7 +164,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/monte-carlo/"><span class="en">05. Monte Carlo Methods</span><span class="zh">05. 蒙特卡洛方法</span></a></h2>
+            <h2><a href="llm-rl/monte-carlo/"><span class="en">05. Monte Carlo Methods</span><span class="zh">05. 蒙特卡洛方法</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Estimate values from sampled episode returns and use those estimates to improve a policy without a model of the environment.</span><span class="zh">用采样回合的回报估计价值，并在不依赖环境模型的情况下改进策略。</span></p>
             <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
           </div>
@@ -132,7 +172,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/stochastic-approximation/"><span class="en">06. Stochastic Approximation</span><span class="zh">06. 随机近似算法</span></a></h2>
+            <h2><a href="llm-rl/stochastic-approximation/"><span class="en">06. Stochastic Approximation</span><span class="zh">06. 随机近似算法</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Work through the Robbins–Monro update and the role of step sizes and noise in stochastic approximation.</span><span class="zh">从 Robbins–Monro 更新出发，理解步长与噪声在随机近似中的作用。</span></p>
             <p class="entry-meta"><span><span class="en">5 min</span><span class="zh">5 分钟</span></span></p>
           </div>
@@ -140,7 +180,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/temporal-difference/"><span class="en">07. Temporal-Difference Methods</span><span class="zh">07. 时序差分算法</span></a></h2>
+            <h2><a href="llm-rl/temporal-difference/"><span class="en">07. Temporal-Difference Methods</span><span class="zh">07. 时序差分算法</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">See how temporal-difference learning updates value estimates before an episode ends, and how those updates extend to action values.</span><span class="zh">理解时序差分学习如何在回合结束前更新价值估计，以及如何把这类更新推广到动作价值。</span></p>
             <p class="entry-meta"><span><span class="en">6 min</span><span class="zh">6 分钟</span></span></p>
           </div>
@@ -148,7 +188,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/value-function-approximation/"><span class="en">08. Value Function Approximation</span><span class="zh">08. 值函数估计</span></a></h2>
+            <h2><a href="llm-rl/value-function-approximation/"><span class="en">08. Value Function Approximation</span><span class="zh">08. 值函数估计</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Replace a table of values with a parameterized function and apply temporal-difference updates to its parameters.</span><span class="zh">把表格中的价值估计替换为参数化函数，并用时序差分更新函数参数。</span></p>
             <p class="entry-meta"><span><span class="en">1 min</span><span class="zh">1 分钟</span></span></p>
           </div>
@@ -156,7 +196,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/policy-gradient/"><span class="en">09. Policy Gradient Methods</span><span class="zh">09. 策略梯度</span></a></h2>
+            <h2><a href="llm-rl/policy-gradient/"><span class="en">09. Policy Gradient Methods</span><span class="zh">09. 策略梯度</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Derive the policy gradient and see how sampled trajectories can be used to optimize a parameterized policy directly.</span><span class="zh">推导策略梯度，并说明如何从采样轨迹直接优化参数化策略。</span></p>
             <p class="entry-meta"><span><span class="en">7 min</span><span class="zh">7 分钟</span></span></p>
           </div>
@@ -164,7 +204,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/ppo/"><span class="en">Proximal Policy Optimization (PPO)</span><span class="zh">近端策略优化（PPO）</span></a></h2>
+            <h2><a href="llm-rl/ppo/"><span class="en">Proximal Policy Optimization (PPO)</span><span class="zh">近端策略优化（PPO）</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Follow a PPO training step and examine the roles of the policy, value, reward, and reference models.</span><span class="zh">沿着 PPO 的训练流程，拆解策略模型、价值模型、奖励模型和参考模型各自的作用。</span></p>
             <p class="entry-meta"><span><span class="en">9 min</span><span class="zh">9 分钟</span></span></p>
           </div>
@@ -172,7 +212,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/dpo/"><span class="en">Direct Preference Optimization (DPO)</span><span class="zh">直接偏好优化（DPO）</span></a></h2>
+            <h2><a href="llm-rl/dpo/"><span class="en">Direct Preference Optimization (DPO)</span><span class="zh">直接偏好优化（DPO）</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Derive the DPO objective and see how paired preferences can train a policy without fitting a separate reward model.</span><span class="zh">推导 DPO 目标，理解如何用成对偏好数据训练策略，而不用单独拟合奖励模型。</span></p>
             <p class="entry-meta"><span><span class="en">4 min</span><span class="zh">4 分钟</span></span></p>
           </div>
@@ -180,7 +220,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/grpo/"><span class="en">Group Relative Policy Optimization (GRPO)</span><span class="zh">群组相对策略优化（GRPO）</span></a></h2>
+            <h2><a href="llm-rl/grpo/"><span class="en">Group Relative Policy Optimization (GRPO)</span><span class="zh">群组相对策略优化（GRPO）</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">See how GRPO estimates advantages from rewards within a group of responses instead of training a separate value model.</span><span class="zh">理解 GRPO 如何用同组回答的奖励估计优势，从而省去单独训练价值模型的步骤。</span></p>
             <p class="entry-meta"><span><span class="en">3 min</span><span class="zh">3 分钟</span></span></p>
           </div>
@@ -188,7 +228,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/importance-sampling/"><span class="en">Importance Sampling</span><span class="zh">重要性采样</span></a></h2>
+            <h2><a href="llm-rl/importance-sampling/"><span class="en">Importance Sampling</span><span class="zh">重要性采样</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Start with Monte Carlo estimation, then derive importance weights and connect them to policy ratios in PPO.</span><span class="zh">从蒙特卡洛估计出发，推导重要性权重，并解释它与 PPO 策略比率的关系。</span></p>
             <p class="entry-meta"><span><span class="en">7 min</span><span class="zh">7 分钟</span></span></p>
           </div>
@@ -196,7 +236,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/kl-divergence/"><span class="en">KL Divergence in LLM Training</span><span class="zh">大模型训练中的 KL 散度</span></a></h2>
+            <h2><a href="llm-rl/kl-divergence/"><span class="en">KL Divergence in LLM Training</span><span class="zh">大模型训练中的 KL 散度</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Compare forward KL in supervised fine-tuning with reverse KL in reinforcement learning, including common estimators and where the penalty enters training.</span><span class="zh">对比监督微调中的正向 KL 与强化学习中的反向 KL，并讨论常见估计量与 KL 惩罚的施加位置。</span></p>
             <p class="entry-meta"><span><span class="en">9 min</span><span class="zh">9 分钟</span></span></p>
           </div>
@@ -204,7 +244,7 @@
         </li>
         <li data-tags="rl" data-year="" data-author="Runze Jiang 姜润泽">
           <div>
-            <h2><a href="llm-rl/ppo-clipping/"><span class="en">PPO Clipping</span><span class="zh">PPO 裁剪目标</span></a></h2>
+            <h2><a href="llm-rl/ppo-clipping/"><span class="en">PPO Clipping</span><span class="zh">PPO 裁剪目标</span></a> <span class="entry-tag">RL</span></h2>
             <p class="entry-summary"><span class="en">Compare PPO clipping with variants such as DAPO and GSPO, and analyze when clipping biases the update.</span><span class="zh">对比 PPO、DAPO 和 GSPO 等方法的裁剪机制，分析裁剪会在什么情况下给更新引入偏差。</span></p>
             <p class="entry-meta"><span><span class="en">10 min</span><span class="zh">10 分钟</span></span></p>
           </div>

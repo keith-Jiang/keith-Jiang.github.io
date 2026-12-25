@@ -1,0 +1,267 @@
+<!doctype html>
+<!-- 此页面由 npm run build 生成；编辑源码：blogs/query-processing/post.md -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05: Query Processing | Runze Jiang</title>
+  <meta name="author" content="Runze Jiang">
+  <meta name="description" content="Compare intent recognition, rewriting, expansion, and decomposition on a controlled retrieval example.">
+  <meta property="og:title" content="Lesson 05: Query Processing | Runze Jiang">
+  <meta property="og:description" content="Compare intent recognition, rewriting, expansion, and decomposition on a controlled retrieval example.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://keith-jiang.github.io/blogs/query-processing/">
+  <meta property="og:image" content="https://keith-jiang.github.io/bio.jpg">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon/planet.svg">
+  <link rel="preload" href="../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/academic-glass.css?v=20261215-15">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/reading.css?v=9">
+  <script>
+    const root = document.documentElement;
+    try {
+      root.dataset.theme = localStorage.getItem('runze-theme') || 'light';
+      root.lang = (localStorage.getItem('locale-storage') || navigator.language).startsWith('zh') ? 'zh' : 'en';
+    } catch (_) {}
+  </script>
+  <script defer src="../../assets/academic-glass.js?v=20261215-18"></script>
+  <script defer src="../../assets/reading.js?v=3"></script>
+</head>
+<body class="document-page post-page">
+  <canvas id="constellation-sky" data-sky="stars-only" aria-hidden="true"></canvas>
+  <script defer src="../../assets/constellations.js?v=20261215-10"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="../../#about" aria-label="Runze Jiang — home"><canvas width="108" height="108" aria-hidden="true"></canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="../../#about">About</a>
+      <a href="../../publications/">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#projects-heading">Projects</a>
+      <a href="../" aria-current="page">Blogs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"/></svg>
+    </button>
+  </header>
+
+  <main id="academic-content">
+    <article>
+      <header class="doc-head">
+        <div class="doc-bar">
+          <h1><span class="en">Lesson 05: Query Processing</span><span class="zh">第 05 课：查询处理</span></h1>
+          <button class="doc-tool" id="language" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-9 12m2-9c1.1 2.8 3 5 6.6M13 21l4.5-11 4.5 11m-7.5-4h6"/></svg>
+            <span class="en" lang="zh">中文</span><span class="zh" lang="en">English</span>
+          </button>
+        </div>
+        <p class="doc-summary"><span class="en">Compare intent recognition, rewriting, expansion, and decomposition on a controlled retrieval example.</span><span class="zh">用同一道题拆解意图识别、改写、扩展与分解，观察哪些方法能找回遗漏证据。</span></p>
+        <div class="byline">
+          <a href="../../#about"><img src="../../bio.jpg" width="22" height="22" alt=""><span class="en">Runze Jiang</span><span class="zh">姜润泽</span></a>
+          <span><span class="en">6 min</span><span class="zh">6 分钟</span></span>
+          <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+        </div>
+      </header>
+      <nav class="article-outline" aria-label="文章目录" lang="zh">
+        <a href="#1-明明有证据为什么原问题没搜到">1. 明明有证据，为什么原问题没搜到？</a>
+        <a href="#2-四种操作分别做什么">2. 四种操作分别做什么？</a>
+        <a href="#3-代码解析固定一个检索器做消融">3. 代码解析：固定一个检索器做消融</a>
+        <a href="#4-优缺点与适用场景">4. 优缺点与适用场景</a>
+        <a href="#references">References</a>
+      </nav>
+      <div class="post-body" lang="zh">
+<h2 id="1-明明有证据为什么原问题没搜到">1. 明明有证据，为什么原问题没搜到？</h2>
+<p>继续用 PEXI。现在用户一次问了两件事，还给出了工单号：</p>
+<pre class="language-text"><code>What caused the PEXI gateway incident INC-0419, and who were the responders?
+</code></pre>
+<p>事故正文写的是 <code>Cause: bad gateway config</code>，值班记录写的是 <code>INC-0419 · Handlers: Lin and Gao</code>。问的是同一件事，<strong>用户措辞、索引里的词和证据组织方式却不完全一样</strong>。把整句原样交给检索器，事故正文可能被找到；值班记录过短，且不含 <code>PEXI</code> 和 <code>responders</code>，不一定排得进 Top-K。</p>
+<p>第 04 课让同一个查询走两种检索器；这一课固定检索器，改的是<strong>送进去查什么</strong>。输出仍是证据候选，不是让模型提前猜答案。</p>
+<h2 id="2-四种操作分别做什么">2. 四种操作分别做什么？</h2>
+<p>先把原问题分成<strong>不能改的约束</strong>和<strong>可以改的表达</strong>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>保留下来的约束</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实体与编号</td>
+<td><code>PEXI</code>、<code>INC-0419</code></td>
+</tr>
+<tr>
+<td>时间和范围</td>
+<td>如果原问题给出 <code>Apr 19</code>，不要默默替成另一天</td>
+</tr>
+<tr>
+<td>要找的事实</td>
+<td>事故原因、处理人，两项都要覆盖</td>
+</tr>
+<tr>
+<td>可调整的词</td>
+<td><code>responders</code> 可以补 <code>handlers</code>，但不能补一串猜测的姓名</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-意图识别intent-recognition先决定找什么">2.1 意图识别（Intent Recognition）：先决定找什么</h3>
+<p>意图识别可以返回结构化信息，例如 <code>entity=PEXI</code>、<code>incident_id=INC-0419</code>、<code>targets=[cause, responders]</code>。这样系统可以为“事故定位”和“人员名单”选到合适的语料或字段。如果日期究竟指事故发生日还是报告发布日期并不明确，就不要据此硬过滤。</p>
+<p>它和改写的区别是：<strong>意图是路由和约束，改写是检索字符串。</strong> 意图不必由 LLM 做，工单号等格式明确的锚点可以先规则提取；复杂的指代才需要更多上下文。</p>
+<h3 id="22-改写rewrite换一种说法还是查同一件事">2.2 改写（Rewrite）：换一种说法，还是查同一件事</h3>
+<pre class="language-text"><code>原句：What caused the PEXI gateway incident INC-0419, and who were the responders?
+改写：PEXI gateway INC-0419 cause responders
+</code></pre>
+<p>问候语、对话回指或不参与检索的字句可以去掉。注意：这里没有把 <code>INC-0419</code> 改成“最近的事故”，也没有替用户决定根因。对于词法检索，保留精确锚点通常比把整句写得顺畅更重要。</p>
+<h3 id="23-扩展expansion保留原词再补检索词">2.3 扩展（Expansion）：保留原词，再补检索词</h3>
+<pre class="language-text"><code>PEXI gateway INC-0419 cause responders handlers
+</code></pre>
+<p>扩展常用企业术语表、别名和同义词。它能解决 <code>responders</code> 和 <code>handlers</code> 的词汇缺口，但不是越多越好。补 <code>on-call</code>、<code>staff</code>、<code>owner</code> 把通用值班制度带上来，并不说明找到了事故的处理人。</p>
+<p>另一个做法是将原查询和扩展查询分别检索，再融合候选。这样原始路径保留了，风险变成额外调用和融合截断。本课为了单独观察词的影响，扩展只做成<strong>一个</strong>查询。</p>
+<h3 id="24-分解decomposition把多件事拆成多次查找">2.4 分解（Decomposition）：把多件事拆成多次查找</h3>
+<pre class="language-text"><code>原问题：同时找原因和处理人
+子查询 1：PEXI INC-0419 cause
+子查询 2：INC-0419 responders handlers
+</code></pre>
+<p>改写和扩展还是希望同一个结果列表装下两类证据；分解给每个目标单独分配候选预算。这两个子查询的编号都来自原问题，因此可以提前发出。如果编号必须先从事故原文读出来，再去搜交接班记录，那就是第 06 课的<strong>根据观察补搜</strong>，不是事先分好两条查询。</p>
+<h2 id="3-代码解析固定一个检索器做消融">3. 代码解析：固定一个检索器做消融</h2>
+<h3 id="31-输入候选和指标">3.1 输入、候选和指标</h3>
+<p>下面是合成小语料。<code>A</code> 确认当前事故并提供原因，<code>B</code> 提供处理人，<code>C</code> 和 <code>D</code> 都是干扰项。为了可以手算，本实验用<strong>查询词与 chunk 词集合的交集大小</strong>作分数，不把这个打分叫 BM25。</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">∣</mo><mi>T</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>∩</mo><mi>T</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo fence="true">∣</mo></mrow></mrow><annotation encoding="application/x-tex">s(q,d)=\left\lvert T(q)\cap T(d)\right\rvert
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">∣</span></span></span></span></span></span></p>
+<p>例如子查询 2 的词集合是 <code>{inc-0419, responders, handlers}</code>。<code>B</code> 命中 <code>inc-0419</code> 和 <code>handlers</code>，得 2 分；<code>A</code> 只命中编号，得 1 分。<code>C</code> 即使有 <code>responders</code>，也是另一天的事故，也只得 1 分。检索分数是找候选用的，不替代日期和编号核对。</p>
+<p>最终最多保留两个 chunk。单查询取前两条，双子查询各取第一条再去重。这样两种方案的最终条数上限相同，但后者有两次搜索调用，<strong>不是同样的检索成本</strong>。</p>
+<h3 id="32-最小实验五个条件只换查询策略">3.2 最小实验：五个条件，只换查询策略</h3>
+<pre class="language-python"><code><span class="token keyword">import</span> re
+
+chunks <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string">"A"</span><span class="token punctuation">:</span> <span class="token string">"pexi gateway incident inc-0419 april 19 2027 cause config timeout"</span><span class="token punctuation">,</span>
+    <span class="token string">"B"</span><span class="token punctuation">:</span> <span class="token string">"inc-0419 handlers lin gao"</span><span class="token punctuation">,</span>
+    <span class="token string">"C"</span><span class="token punctuation">:</span> <span class="token string">"pexi gateway incident inc-0418 april 18 2027 responders"</span><span class="token punctuation">,</span>
+    <span class="token string">"D"</span><span class="token punctuation">:</span> <span class="token string">"incident responders handbook"</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+original <span class="token operator">=</span> <span class="token string">"What caused the PEXI gateway incident INC-0419, and who were the responders?"</span>
+rewrite <span class="token operator">=</span> <span class="token string">"PEXI gateway INC-0419 cause responders"</span>
+variants <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string">"original"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>original<span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token string">"rewrite"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>rewrite<span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token string">"expand"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>rewrite <span class="token operator">+</span> <span class="token string">" handlers"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token string">"decompose"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"PEXI INC-0419 cause"</span><span class="token punctuation">,</span> <span class="token string">"INC-0419 responders handlers"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token string">"drift"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"INC-0418 responders"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+
+<span class="token keyword">def</span> <span class="token function">terms</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token builtin">set</span><span class="token punctuation">(</span>re<span class="token punctuation">.</span>findall<span class="token punctuation">(</span><span class="token string">r"[a-z0-9]+(?:-[a-z0-9]+)*"</span><span class="token punctuation">,</span> text<span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">def</span> <span class="token function">search</span><span class="token punctuation">(</span>query<span class="token punctuation">,</span> k<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    q <span class="token operator">=</span> terms<span class="token punctuation">(</span>query<span class="token punctuation">)</span>
+    scores <span class="token operator">=</span> <span class="token punctuation">{</span>key<span class="token punctuation">:</span> <span class="token builtin">len</span><span class="token punctuation">(</span>q <span class="token operator">&amp;</span> terms<span class="token punctuation">(</span>doc<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">for</span> key<span class="token punctuation">,</span> doc <span class="token keyword">in</span> chunks<span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span>
+    ranked <span class="token operator">=</span> <span class="token builtin">sorted</span><span class="token punctuation">(</span>scores<span class="token punctuation">,</span> key<span class="token operator">=</span><span class="token keyword">lambda</span> key<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token operator">-</span>scores<span class="token punctuation">[</span>key<span class="token punctuation">]</span><span class="token punctuation">,</span> key<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>key <span class="token keyword">for</span> key <span class="token keyword">in</span> ranked <span class="token keyword">if</span> scores<span class="token punctuation">[</span>key<span class="token punctuation">]</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token punctuation">:</span>k<span class="token punctuation">]</span>
+
+
+gold <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"B"</span><span class="token punctuation">}</span>
+results <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+<span class="token keyword">for</span> name<span class="token punctuation">,</span> queries <span class="token keyword">in</span> variants<span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    quota <span class="token operator">=</span> <span class="token number">2</span> <span class="token keyword">if</span> <span class="token builtin">len</span><span class="token punctuation">(</span>queries<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span> <span class="token keyword">else</span> <span class="token number">1</span>
+    hits <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span><span class="token builtin">dict</span><span class="token punctuation">.</span>fromkeys<span class="token punctuation">(</span>key <span class="token keyword">for</span> q <span class="token keyword">in</span> queries <span class="token keyword">for</span> key <span class="token keyword">in</span> search<span class="token punctuation">(</span>q<span class="token punctuation">,</span> quota<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    score <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>gold <span class="token operator">&amp;</span> <span class="token builtin">set</span><span class="token punctuation">(</span>hits<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token builtin">len</span><span class="token punctuation">(</span>gold<span class="token punctuation">)</span>
+    results<span class="token punctuation">[</span>name<span class="token punctuation">]</span> <span class="token operator">=</span> hits
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token string">','</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span>hits<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string"> recall=</span><span class="token interpolation"><span class="token punctuation">{</span>score<span class="token punctuation">:</span><span class="token format-spec">.2f</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+<span class="token keyword">assert</span> results<span class="token punctuation">[</span><span class="token string">"original"</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"C"</span><span class="token punctuation">]</span>
+<span class="token keyword">assert</span> results<span class="token punctuation">[</span><span class="token string">"decompose"</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"B"</span><span class="token punctuation">]</span>
+<span class="token keyword">assert</span> <span class="token keyword">not</span> gold<span class="token punctuation">.</span>intersection<span class="token punctuation">(</span>results<span class="token punctuation">[</span><span class="token string">"drift"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</code></pre>
+<pre class="language-text"><code>original: A,C recall=0.50
+rewrite: A,C recall=0.50
+expand: A,C recall=0.50
+decompose: A,B recall=1.00
+drift: C,D recall=0.00
+</code></pre>
+<h3 id="33-为什么加了同义词结果没变">3.3 为什么加了同义词，结果没变？</h3>
+<p>扩展让 <code>B</code> 从 1 分变成 2 分，却仍排在 <code>A</code>（4）和 <code>C</code>（3）后面。这里漏召回不只是“搜不到这个词”，还有<strong>两种证据竞争同一个候选预算</strong>的问题。分解让两条子查询分别找原因与名单，才把 <code>B</code> 拉到了前两条。</p>
+<p><code>drift</code> 刻意把编号改成 <code>INC-0418</code>，用来演示查询漂移：看起来更具体，却把系统引向另一件事。实际改写可以比对旧、新查询中的 ID 和日期；不一致时保留原查询或回退，不让改写覆盖明确事实。</p>
+<h3 id="34-在-entlore-里怎么对照">3.4 在 EntLORE 里怎么对照？</h3>
+<p>仓库的 <code>BM25Index.retrieve</code> 和 <code>VectorIndex.retrieve</code> 都直接接收查询字符串；<code>src/baselines/rag.py</code> 的默认单轮 baseline 本身不做改写。要对照真实检索，只在它们外面换查询：固定索引、问题、最终 K 和证据标注。第 03 课的 <code>learning/experiments/eval_bm25_metrics.py</code> 提供文档级和 chunk 级的标签与指标逻辑。</p>
+<p>下面是一次<strong>仓库索引上的实际对照</strong>。沿用第 03 课 <code>s7so-l1-0001</code> 的两个 gold chunk，以缩短后的题面 <code>Who responded to the PEXI incident on Apr 19, 2027?</code> 作基准，再只给查询末尾加一个 <code>Handlers</code>。用 <code>BM25Index(&quot;eval_export/bm25_index_self&quot;)</code> 分别执行 <code>retrieve(query, top_k=10)</code>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>查询</th>
+<th>事故概述 <code>2e8b5a658c9b</code></th>
+<th>处理人段落 <code>b88907bb46ce</code></th>
+<th style="text-align:right">证据 Recall@10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准题面</td>
+<td>第 1 名</td>
+<td>未进 Top-10</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>基准题面 + <code>Handlers</code></td>
+<td>第 1 名</td>
+<td>未进 Top-10</td>
+<td style="text-align:right">0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个词的补充没有把缺失段落送进 Top-10。正确文档已经被召回，这时检查该文档的其他段落，可能比继续堆同义词更直接。这个结论只针对该题和该索引，不是对同义词扩展的整体评价。</p>
+<p>实际评测要保留<strong>原问题 → 发出的查询 → 每路命中 ID → 最终证据集合</strong>。否则看到 Recall 上升时，不知道是改了词、加了查询次数，还是单纯拿了更多候选。若比较多次查询，还应报告调用量或相同预算下的结果。</p>
+<h2 id="4-优缺点与适用场景">4. 优缺点与适用场景</h2>
+<ul>
+<li><strong>先用原查询检索</strong>：专名、工单号、固定字段已齐全时，原始路径常常已够用。别为了显得更智能而改写。</li>
+<li><strong>优先试扩展</strong>：同一个字段在 query 和语料中用了不同术语，并且别名可核实。短查询被泛词淹没时，最该做的是删掉噪声，而不是加更多词。</li>
+<li><strong>优先试分解</strong>：问题含有多个独立事实，或每个目标对应不同文档。子问题之间有依赖时，要在检索结果里核实中间锚点，再发下一轮。</li>
+<li><strong>失败诊断</strong>：先判断是“查询丢锚点”“检索器匹配不上”还是“候选被截掉”。三种错误需要的改动不同。</li>
+</ul>
+<h2 id="references">References</h2>
+<ol>
+<li>Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008). <a href="https://nlp.stanford.edu/IR-book/html/htmledition/relevance-feedback-and-query-expansion-1.html">Relevance Feedback and Query Expansion</a>.</li>
+<li>Ma, X., Gong, Y., He, P., Zhao, H., &amp; Duan, N. (2023). <a href="https://arxiv.org/abs/2305.14283">Query Rewriting for Retrieval-Augmented Large Language Models</a>.</li>
+</ol>
+      </div>
+      <footer class="post-end">
+        <a class="back-link" href="../">← <span class="en">All blogs</span><span class="zh">全部博客</span></a>
+        <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="mountain-footer" id="vision" aria-labelledby="vision-heading">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="../../images/experience/background-960.webp 960w, ../../images/experience/background-1440.webp 1440w, ../../images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="../../images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <canvas class="vision-planet" width="184" height="184" aria-hidden="true"></canvas>
+        <h2 id="vision-heading">Toward Human-Like AI</h2>
+        <p class="mountain-sub">Language is the world.</p>
+        <p class="vision-contact">
+          <span>Runze Jiang · <span lang="zh">姜润泽</span></span>
+          <a href="mailto:keith.jiang10@gmail.com">keith.jiang10@gmail.com</a>
+        </p>
+        <p class="mountain-footnote">
+          <span>Last updated <!-- LAST_UPDATED_START -->December 15, 2026<!-- LAST_UPDATED_END --></span>
+          <span class="mountain-template">Template by <a href="https://github.com/w-r-s/w-r-s.github.io">w-r-s</a></span>
+        </p>
+      </div>
+    </div>
+    <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </footer>
+  <script src="../../assets/vision.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- 此页面由 npm run build 生成；编辑源码：blogs/okf-wiki/post.md -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07: OKF / LLM Wiki Navigation | Runze Jiang</title>
+  <meta name="author" content="Runze Jiang">
+  <meta name="description" content="Build a tiny Markdown knowledge bundle and compare flat search with directory and link navigation.">
+  <meta property="og:title" content="Lesson 07: OKF / LLM Wiki Navigation | Runze Jiang">
+  <meta property="og:description" content="Build a tiny Markdown knowledge bundle and compare flat search with directory and link navigation.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://keith-jiang.github.io/blogs/okf-wiki/">
+  <meta property="og:image" content="https://keith-jiang.github.io/bio.jpg">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon/planet.svg">
+  <link rel="preload" href="../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/academic-glass.css?v=20261215-15">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/reading.css?v=9">
+  <script>
+    const root = document.documentElement;
+    try {
+      root.dataset.theme = localStorage.getItem('runze-theme') || 'light';
+      root.lang = (localStorage.getItem('locale-storage') || navigator.language).startsWith('zh') ? 'zh' : 'en';
+    } catch (_) {}
+  </script>
+  <script defer src="../../assets/academic-glass.js?v=20261215-18"></script>
+  <script defer src="../../assets/reading.js?v=3"></script>
+</head>
+<body class="document-page post-page">
+  <canvas id="constellation-sky" data-sky="stars-only" aria-hidden="true"></canvas>
+  <script defer src="../../assets/constellations.js?v=20261215-10"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="../../#about" aria-label="Runze Jiang — home"><canvas width="108" height="108" aria-hidden="true"></canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="../../#about">About</a>
+      <a href="../../publications/">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#projects-heading">Projects</a>
+      <a href="../" aria-current="page">Blogs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"/></svg>
+    </button>
+  </header>
+
+  <main id="academic-content">
+    <article>
+      <header class="doc-head">
+        <div class="doc-bar">
+          <h1><span class="en">Lesson 07: OKF / LLM Wiki Navigation</span><span class="zh">第 07 课：OKF / LLM Wiki 知识导航</span></h1>
+          <button class="doc-tool" id="language" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-9 12m2-9c1.1 2.8 3 5 6.6M13 21l4.5-11 4.5 11m-7.5-4h6"/></svg>
+            <span class="en" lang="zh">中文</span><span class="zh" lang="en">English</span>
+          </button>
+        </div>
+        <p class="doc-summary"><span class="en">Build a tiny Markdown knowledge bundle and compare flat search with directory and link navigation.</span><span class="zh">用三个文档构建小型知识包，对比直接搜索与沿目录、链接定位证据。</span></p>
+        <div class="byline">
+          <a href="../../#about"><img src="../../bio.jpg" width="22" height="22" alt=""><span class="en">Runze Jiang</span><span class="zh">姜润泽</span></a>
+          <span><span class="en">5 min</span><span class="zh">5 分钟</span></span>
+          <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+        </div>
+      </header>
+      <nav class="article-outline" aria-label="文章目录" lang="zh">
+        <a href="#1-已经找到事故页为什么还要从头搜索">1. 已经找到事故页，为什么还要从头搜索？</a>
+        <a href="#2-一个知识包里有什么">2. 一个知识包里有什么？</a>
+        <a href="#3-代码解析从三个文档生成一个小知识包">3. 代码解析：从三个文档生成一个小知识包</a>
+        <a href="#4-优缺点与适用场景">4. 优缺点与适用场景</a>
+        <a href="#references">References</a>
+      </nav>
+      <div class="post-body" lang="zh">
+<h2 id="1-已经找到事故页为什么还要从头搜索">1. 已经找到事故页，为什么还要从头搜索？</h2>
+<p>在第 06 课，我们从 PEXI 复盘里读到了 <code>INC-0419</code>，再按编号去搜值班记录。现在换一种组织方式：复盘页直接给出一条链接，指向 <code>Handoff INC-0419</code>。</p>
+<pre class="language-text"><code>事故复盘 → Handoff INC-0419 → 值班记录里的 Handlers
+</code></pre>
+<p>这里第二步不需要猜同义词，也不需要在全库里重新算相似度。<strong>搜索解决初始入口，链接缩小下一步去哪找。</strong> 目录则是另一种入口：问题只有“查一下网关事故”，用户没给足关键词时，可以先浏览事故目录再下钻。</p>
+<p>OKF（Open Knowledge Format）是把知识表示为一组可读、可链接的 Markdown 页面的一种开放格式。这里说的 LLM Wiki 是广义的工作方式：把知识组织成模型和人都能导航的页面。OKF 是可以用来组织这种 Wiki 的格式，两者不是同一个产品或算法。</p>
+<h2 id="2-一个知识包里有什么">2. 一个知识包里有什么？</h2>
+<p>下面是教学例子。<code>index.md</code> 是目录页，其他文件对应概念。按 v0.1 的规范，概念文档的 YAML frontmatter 要有 <code>type</code>；<code>title</code>、<code>description</code> 和 <code>resource</code> 并不是都必填。<code>index.md</code> 是可选的目录约定，不是一个额外的概念。</p>
+<pre class="language-text"><code>bundle/
+├── index.md
+├── incident/
+│   ├── index.md
+│   └── pexi-0419.md
+└── report/
+    ├── index.md
+    ├── handoff-0418.md
+    └── handoff-0419.md
+</code></pre>
+<p><code>incident/pexi-0419.md</code> 可以这样写。注意 <code>## Related</code> 是本课借用 EntLORE 的组织约定，不是所有 OKF 页的必填章节。</p>
+<pre class="language-markdown"><code>---
+type: Incident
+title: PEXI incident
+resource: corpus://faults/pexi-0419.md
+---
+
+# Overview
+PEXI gateway timed out on Apr 19. See Handoff INC-0419.
+
+## Related
+- [Handoff INC-0419](/report/handoff-0419.md)
+
+# Citations
+1. [Incident record](corpus://faults/pexi-0419.md)
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>作用</th>
+<th>不能据此推断什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目录页 <code>index.md</code></td>
+<td>给出本层入口和简短描述</td>
+<td>目录提到了某报告，不代表读到了报告证据</td>
+</tr>
+<tr>
+<td>概念页及其元数据</td>
+<td>给出标题、类型、来源和可读正文</td>
+<td>元数据说这是事故，不代表正文包含所问字段</td>
+</tr>
+<tr>
+<td><code>Related</code> / <code>Cited by</code></td>
+<td>给出正向线索及反向引用入口</td>
+<td>“有关联”不等于证明某个人参与了事故</td>
+</tr>
+<tr>
+<td><code>resource</code> / <code>Citations</code></td>
+<td>让人找到原始资料复核</td>
+<td>路径存在不代表摘要或链接正确</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>链接是候选线索，不是证据。</strong> 打开 <code>handoff-0419.md</code> 后仍要检查日期、编号和名单；如果链接指向 <code>handoff-0418.md</code>，就应该回到目录或搜索兜底。</p>
+<h2 id="3-代码解析从三个文档生成一个小知识包">3. 代码解析：从三个文档生成一个小知识包</h2>
+<h3 id="31-离线编译与在线导航">3.1 离线编译与在线导航</h3>
+<pre class="language-text"><code>离线：文档 → 概念 ID + frontmatter + 正文 → 概念页 / 链接 / 目录
+在线：浏览目录或搜索 → 读入口页 → 沿链接找下一页 → 读原文并核对来源
+</code></pre>
+<p>下面在内存中生成 Markdown，方便复制运行。链接规则故意简单：如果一页正文提到另一页的完整标题，就写成 <code>Related</code>。这不是完整 OKF 生成器，也没有调用 LLM 摘要；实验只看目录和链接改变了哪些访问路径。</p>
+<pre class="language-python"><code><span class="token keyword">from</span> collections <span class="token keyword">import</span> defaultdict
+<span class="token keyword">import</span> json
+<span class="token keyword">import</span> re
+
+raw <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string">"incident/pexi-0419.md"</span><span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token string">"Incident"</span><span class="token punctuation">,</span> <span class="token string">"PEXI incident"</span><span class="token punctuation">,</span> <span class="token string">"PEXI Apr 19. See Handoff INC-0419."</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">"report/handoff-0419.md"</span><span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token string">"Report"</span><span class="token punctuation">,</span> <span class="token string">"Handoff INC-0419"</span><span class="token punctuation">,</span> <span class="token string">"Handlers: Lin and Gao."</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">"report/handoff-0418.md"</span><span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token string">"Report"</span><span class="token punctuation">,</span> <span class="token string">"Handoff INC-0418"</span><span class="token punctuation">,</span> <span class="token string">"Handlers: Bao."</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+
+<span class="token keyword">def</span> <span class="token function">compile_bundle</span><span class="token punctuation">(</span>docs<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    bundle<span class="token punctuation">,</span> entries <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> defaultdict<span class="token punctuation">(</span><span class="token builtin">list</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> path<span class="token punctuation">,</span> <span class="token punctuation">(</span>kind<span class="token punctuation">,</span> title<span class="token punctuation">,</span> body<span class="token punctuation">)</span> <span class="token keyword">in</span> docs<span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        targets <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">(</span>other<span class="token punctuation">,</span> t<span class="token punctuation">)</span> <span class="token keyword">for</span> other<span class="token punctuation">,</span> <span class="token punctuation">(</span>_<span class="token punctuation">,</span> t<span class="token punctuation">,</span> _<span class="token punctuation">)</span> <span class="token keyword">in</span> docs<span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span>
+                   <span class="token keyword">if</span> other <span class="token operator">!=</span> path <span class="token keyword">and</span> t <span class="token keyword">in</span> body<span class="token punctuation">]</span>
+        links <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string-interpolation"><span class="token string">f"- [</span><span class="token interpolation"><span class="token punctuation">{</span>t<span class="token punctuation">}</span></span><span class="token string">](/</span><span class="token interpolation"><span class="token punctuation">{</span>other<span class="token punctuation">}</span></span><span class="token string">)"</span></span> <span class="token keyword">for</span> other<span class="token punctuation">,</span> t <span class="token keyword">in</span> targets<span class="token punctuation">]</span>
+        fm <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"---\ntype: </span><span class="token interpolation"><span class="token punctuation">{</span>kind<span class="token punctuation">}</span></span><span class="token string">\ntitle: </span><span class="token interpolation"><span class="token punctuation">{</span>json<span class="token punctuation">.</span>dumps<span class="token punctuation">(</span>title<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">\n---"</span></span>
+        bundle<span class="token punctuation">[</span>path<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"\n"</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token punctuation">[</span>fm<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">,</span> <span class="token string">"# Overview"</span><span class="token punctuation">,</span> body<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">,</span> <span class="token string">"## Related"</span><span class="token punctuation">,</span> <span class="token operator">*</span>links<span class="token punctuation">]</span><span class="token punctuation">)</span>
+        entries<span class="token punctuation">[</span>path<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">.</span>append<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"- [</span><span class="token interpolation"><span class="token punctuation">{</span>title<span class="token punctuation">}</span></span><span class="token string">](/</span><span class="token interpolation"><span class="token punctuation">{</span>path<span class="token punctuation">}</span></span><span class="token string">)"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> folder<span class="token punctuation">,</span> links <span class="token keyword">in</span> <span class="token builtin">sorted</span><span class="token punctuation">(</span>entries<span class="token punctuation">.</span>items<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        bundle<span class="token punctuation">[</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>folder<span class="token punctuation">}</span></span><span class="token string">/index.md"</span></span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"\n"</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string-interpolation"><span class="token string">f"# </span><span class="token interpolation"><span class="token punctuation">{</span>folder<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">,</span> <span class="token operator">*</span>links<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    bundle<span class="token punctuation">[</span><span class="token string">"index.md"</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"\n"</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"# Index"</span><span class="token punctuation">,</span> <span class="token operator">*</span><span class="token punctuation">[</span>
+        <span class="token string-interpolation"><span class="token string">f"- [</span><span class="token interpolation"><span class="token punctuation">{</span>folder<span class="token punctuation">}</span></span><span class="token string">](/</span><span class="token interpolation"><span class="token punctuation">{</span>folder<span class="token punctuation">}</span></span><span class="token string">/index.md)"</span></span> <span class="token keyword">for</span> folder <span class="token keyword">in</span> <span class="token builtin">sorted</span><span class="token punctuation">(</span>entries<span class="token punctuation">)</span>
+    <span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> bundle
+
+
+<span class="token keyword">def</span> <span class="token function">destinations</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> re<span class="token punctuation">.</span>findall<span class="token punctuation">(</span><span class="token string">r"\]\(/([^\n)]+\.md)\)"</span><span class="token punctuation">,</span> text<span class="token punctuation">)</span>
+
+
+bundle <span class="token operator">=</span> compile_bundle<span class="token punctuation">(</span>raw<span class="token punctuation">)</span>
+retro <span class="token operator">=</span> <span class="token string">"incident/pexi-0419.md"</span>
+right <span class="token operator">=</span> <span class="token string">"report/handoff-0419.md"</span>
+wrong <span class="token operator">=</span> <span class="token string">"report/handoff-0418.md"</span>
+<span class="token comment"># 固定初始搜索返回；只对照如何使用第二次读页机会。</span>
+search_hits <span class="token operator">=</span> <span class="token punctuation">[</span>retro<span class="token punctuation">,</span> wrong<span class="token punctuation">]</span>
+related <span class="token operator">=</span> destinations<span class="token punctuation">(</span>bundle<span class="token punctuation">[</span>retro<span class="token punctuation">]</span><span class="token punctuation">.</span>partition<span class="token punctuation">(</span><span class="token string">"\n## Related\n"</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+flat_reads <span class="token operator">=</span> search_hits<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token number">2</span><span class="token punctuation">]</span>
+wiki_reads <span class="token operator">=</span> <span class="token punctuation">[</span>retro<span class="token punctuation">,</span> <span class="token operator">*</span>related<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+gold <span class="token operator">=</span> <span class="token punctuation">{</span>retro<span class="token punctuation">,</span> right<span class="token punctuation">}</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"目录:"</span><span class="token punctuation">,</span> <span class="token string">", "</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span>destinations<span class="token punctuation">(</span>bundle<span class="token punctuation">[</span><span class="token string">"index.md"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"链接:"</span><span class="token punctuation">,</span> <span class="token string">", "</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span>related<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> mode<span class="token punctuation">,</span> paths <span class="token keyword">in</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token string">"flat"</span><span class="token punctuation">,</span> flat_reads<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token string">"wiki"</span><span class="token punctuation">,</span> wiki_reads<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    opened <span class="token operator">=</span> <span class="token punctuation">[</span>path <span class="token keyword">for</span> path <span class="token keyword">in</span> paths <span class="token keyword">if</span> path <span class="token keyword">in</span> bundle<span class="token punctuation">]</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>mode<span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token builtin">len</span><span class="token punctuation">(</span>gold <span class="token operator">&amp;</span> <span class="token builtin">set</span><span class="token punctuation">(</span>opened<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">/2 evidence; </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token builtin">len</span><span class="token punctuation">(</span>opened<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string"> page reads"</span></span><span class="token punctuation">)</span>
+
+<span class="token keyword">assert</span> destinations<span class="token punctuation">(</span>bundle<span class="token punctuation">[</span><span class="token string">"index.md"</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"incident/index.md"</span><span class="token punctuation">,</span> <span class="token string">"report/index.md"</span><span class="token punctuation">]</span>
+<span class="token keyword">assert</span> related <span class="token operator">==</span> <span class="token punctuation">[</span>right<span class="token punctuation">]</span>
+<span class="token keyword">assert</span> gold <span class="token operator">==</span> <span class="token builtin">set</span><span class="token punctuation">(</span>wiki_reads<span class="token punctuation">)</span>
+</code></pre>
+<pre class="language-text"><code>目录: incident/index.md, report/index.md
+链接: report/handoff-0419.md
+flat: 1/2 evidence; 2 page reads
+wiki: 2/2 evidence; 2 page reads
+</code></pre>
+<p>在这个例子里，<code>flat</code> 把第二次打开用在标题相似、编号却不同的页；<code>wiki</code> 先看链接，再打开正确的一页。两者读页次数一样，Wiki 另外有一次列链接的操作。删掉复盘里的 <code>Handoff INC-0419</code>，规则就不再生成这条边，收益消失。真实的扁平方案也可以补搜；若要公平比较，应给两组一样的总时限或工具预算。</p>
+<h3 id="32-entlore-的实现多了哪几步">3.2 EntLORE 的实现多了哪几步？</h3>
+<ol>
+<li><code>src/baselines/okf.py</code> 的 <code>OKFBaseline.prepare</code> 用标题、描述、类型和标签编排概念，调用 OKF 的 <code>OKFDocument</code>、<code>concept_id_to_path</code> 和 <code>regenerate_indexes</code> 生成包。它保留来源正文，并用 <code>okf_manifest.json</code> 的 <code>src_to_cid</code> 对齐原始路径和概念 ID。</li>
+<li><code>_link</code> 用标题在正文中匹配，保留 <code>Related</code> 正向关系并生成 <code>Cited by</code> 反向入口。标题同名、写了别名或只有相关性没有引用时，都可能造成误连或漏连。</li>
+<li><code>src/baselines/toolkits.py</code> 中，<code>get_index(path)</code> 读该目录的 <code>index.md</code>，<code>follow_links(path)</code> 解析约定章节列出邻居，<code>get_page(path)</code> 才读正文。<code>search</code> 仍有一个用同样切块流程构建的概念页向量索引，所以没有好目录或链接时，还能回到语义检索。</li>
+</ol>
+<p>这个 baseline 同时改变了知识的组织和可用工具。想只测链接的贡献，可以<strong>用同一个已编译知识包、同一个搜索索引</strong>，比较关闭和打开导航工具后的读页路径，而不是直接拿两个构建完全不同的索引做因果归因。</p>
+<h2 id="4-优缺点与适用场景">4. 优缺点与适用场景</h2>
+<ul>
+<li><strong>适合</strong>：事故、服务、政策等知识有稳定的页面边界和可维护的链接。命中入口后可以更有针对性地查下一份证据，链接和出处也可以人工检查。</li>
+<li><strong>缺点</strong>：建目录、补标题和链接有维护成本。错链和循环链接消耗调用预算，目录太宽也会挤占上下文。正文略去关键细节时，导航到正确页面仍然不够。</li>
+<li><strong>怎么评</strong>：固定问题与索引，观察首个正确入口、读到的证据段落、断链率和到达证据所需的步数。看到了 <code>Related</code> 不是命中，只有打开目标并核对相关正文才算。</li>
+<li><strong>和下一课的关系</strong>：这里的节点主要是一页知识，边主要是文档之间的链接。GraphRAG 可以在一个段落里抽出多个实体和关系，还会用图上的社区形成摘要；它不只是给 Markdown 多放几条链接。</li>
+</ul>
+<h2 id="references">References</h2>
+<ol>
+<li>Google Cloud. <a href="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/d44368c15e38/okf/SPEC.md">Open Knowledge Format v0.1 Specification</a>.</li>
+<li>Google Cloud. <a href="https://github.com/GoogleCloudPlatform/open-knowledge-format">Open Knowledge Format repository</a>.</li>
+</ol>
+      </div>
+      <footer class="post-end">
+        <a class="back-link" href="../">← <span class="en">All blogs</span><span class="zh">全部博客</span></a>
+        <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="mountain-footer" id="vision" aria-labelledby="vision-heading">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="../../images/experience/background-960.webp 960w, ../../images/experience/background-1440.webp 1440w, ../../images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="../../images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <canvas class="vision-planet" width="184" height="184" aria-hidden="true"></canvas>
+        <h2 id="vision-heading">Toward Human-Like AI</h2>
+        <p class="mountain-sub">Language is the world.</p>
+        <p class="vision-contact">
+          <span>Runze Jiang · <span lang="zh">姜润泽</span></span>
+          <a href="mailto:keith.jiang10@gmail.com">keith.jiang10@gmail.com</a>
+        </p>
+        <p class="mountain-footnote">
+          <span>Last updated <!-- LAST_UPDATED_START -->December 15, 2026<!-- LAST_UPDATED_END --></span>
+          <span class="mountain-template">Template by <a href="https://github.com/w-r-s/w-r-s.github.io">w-r-s</a></span>
+        </p>
+      </div>
+    </div>
+    <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </footer>
+  <script src="../../assets/vision.js?v=1"></script>
+</body>
+</html>

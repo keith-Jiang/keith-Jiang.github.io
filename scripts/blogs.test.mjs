@@ -61,6 +61,15 @@ test('博客归档从标题开始，在摘要下显示阅读时间和已有的�
   }
 });
 
+test('博客归档在标题后显示 RAG 或 RL 徽标', () => {
+  const posts = JSON.parse(read('blogs/posts.json'));
+  const rows = [...read('blogs/index.html').matchAll(/<li data-tags="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(rows.length, posts.length);
+  for (const [, tag, row] of rows) {
+    assert.ok(row.includes(`</a> <span class="entry-tag">${tag.toUpperCase()}</span></h2>`), tag);
+  }
+});
+
 test('博客归档与论文列表共用玻璃描边，未悬停时仍显示边框', () => {
   const glass = read('assets/academic-glass.css');
   const rimRules = [...glass.matchAll(/:is\(#publications tr\[data-tags\],\s*#archive-posts > li\)::after\s*\{([^}]+)\}/g)];

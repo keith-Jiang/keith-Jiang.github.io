@@ -521,8 +521,8 @@ body .portrait-dock button[aria-disabled="true"],body .portrait-dock button[aria
   :is(#publications tr[data-tags], #archive-posts > li)::after {background:none!important;border:1px solid var(--line)}
 }
 #publications tr[data-tags] > td {display:block;background:none;border:none;width:auto!important;min-width:0;padding:0!important;color:var(--secondary);font-size:14px;line-height:1.65}
-#publications .venue-badge {display:inline-block;margin-inline-start:3px;vertical-align:2px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--glass);box-shadow:none;color:var(--secondary);font:600 11px/1.35 var(--site-font);white-space:nowrap}
-#publications .venue-badge.accepted {background:var(--ink);color:var(--page);border-color:transparent}
+:is(#publications .venue-badge, #archive-posts .entry-tag) {display:inline-block;margin-inline-start:3px;vertical-align:2px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--glass);box-shadow:none;color:var(--secondary);font:600 11px/1.35 var(--site-font);white-space:nowrap}
+:is(#publications .venue-badge.accepted, #archive-posts .entry-tag) {background:var(--ink);color:var(--page);border-color:transparent}
 #publications .publication-featured .venue-badge:before {color:inherit}
 #publications papertitle {font:600 17px/1.4 var(--site-font);letter-spacing:-.02em;color:var(--ink)}
 #publications td p,#publications blockquote {font-size:14px;line-height:1.6}

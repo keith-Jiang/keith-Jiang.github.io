@@ -1,0 +1,338 @@
+<!doctype html>
+<!-- 此页面由 npm run build 生成；编辑源码：blogs/hybrid-retrieval/post.md -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04: Hybrid Retrieval | Runze Jiang</title>
+  <meta name="author" content="Runze Jiang">
+  <meta name="description" content="Combine BM25 and dense retrieval with Reciprocal Rank Fusion, and see when better coverage comes at the expense of the first result.">
+  <meta property="og:title" content="Lesson 04: Hybrid Retrieval | Runze Jiang">
+  <meta property="og:description" content="Combine BM25 and dense retrieval with Reciprocal Rank Fusion, and see when better coverage comes at the expense of the first result.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://keith-jiang.github.io/blogs/hybrid-retrieval/">
+  <meta property="og:image" content="https://keith-jiang.github.io/bio.jpg">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon/planet.svg">
+  <link rel="preload" href="../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/academic-glass.css?v=20261215-15">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/reading.css?v=9">
+  <script>
+    const root = document.documentElement;
+    try {
+      root.dataset.theme = localStorage.getItem('runze-theme') || 'light';
+      root.lang = (localStorage.getItem('locale-storage') || navigator.language).startsWith('zh') ? 'zh' : 'en';
+    } catch (_) {}
+  </script>
+  <script defer src="../../assets/academic-glass.js?v=20261215-18"></script>
+  <script defer src="../../assets/reading.js?v=3"></script>
+</head>
+<body class="document-page post-page">
+  <canvas id="constellation-sky" data-sky="stars-only" aria-hidden="true"></canvas>
+  <script defer src="../../assets/constellations.js?v=20261215-10"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="../../#about" aria-label="Runze Jiang — home"><canvas width="108" height="108" aria-hidden="true"></canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="../../#about">About</a>
+      <a href="../../publications/">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#projects-heading">Projects</a>
+      <a href="../" aria-current="page">Blogs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"/></svg>
+    </button>
+  </header>
+
+  <main id="academic-content">
+    <article>
+      <header class="doc-head">
+        <div class="doc-bar">
+          <h1><span class="en">Lesson 04: Hybrid Retrieval</span><span class="zh">第 04 课：混合检索</span></h1>
+          <button class="doc-tool" id="language" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-9 12m2-9c1.1 2.8 3 5 6.6M13 21l4.5-11 4.5 11m-7.5-4h6"/></svg>
+            <span class="en" lang="zh">中文</span><span class="zh" lang="en">English</span>
+          </button>
+        </div>
+        <p class="doc-summary"><span class="en">Combine BM25 and dense retrieval with Reciprocal Rank Fusion, and see when better coverage comes at the expense of the first result.</span><span class="zh">手算并实现 RRF，理解如何融合 BM25 与稠密召回，以及为什么找得更全不等于第一条更好。</span></p>
+        <div class="byline">
+          <a href="../../#about"><img src="../../bio.jpg" width="22" height="22" alt=""><span class="en">Runze Jiang</span><span class="zh">姜润泽</span></a>
+          <span><span class="en">6 min</span><span class="zh">6 分钟</span></span>
+          <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+        </div>
+      </header>
+      <nav class="article-outline" aria-label="文章目录" lang="zh">
+        <a href="#1-为什么要同时查两路">1. 为什么要同时查两路？</a>
+        <a href="#2-rrf-的数学原理">2. RRF 的数学原理</a>
+        <a href="#3-代码解析">3. 代码解析</a>
+        <a href="#4-优缺点与适用场景">4. 优缺点与适用场景</a>
+        <a href="#references">References</a>
+      </nav>
+      <div class="post-body" lang="zh">
+<h2 id="1-为什么要同时查两路">1. 为什么要同时查两路？</h2>
+<p>假设我们要查企业知识库里的一次事故：</p>
+<pre class="language-text"><code>Who responded to the PEXI gateway incident on Apr 19, 2027?
+</code></pre>
+<p>回答它需要两段证据：一段确认是哪一次 <code>PEXI</code> 事故，另一段给出处理人。前者的正文重复了服务名和日期，后者可能只写了 <code>Handlers</code>，没有出现 <code>PEXI</code>，也没用问题里的 <code>responded</code>。</p>
+<ul>
+<li><strong>BM25</strong> 容易找到服务名、日期和错误码，但可能漏掉措辞不同的处理人段落。</li>
+<li><strong>Dense</strong> 可以把 <code>responded</code> 和 <code>Handlers</code> 联系起来，但可能把语义相似的另一次事故也搜上来。</li>
+</ul>
+<p>混合检索先让两路各自返回候选，再合成一个列表。它解决的是<strong>候选来源的互补</strong>，不保证最后的每一条都正确。</p>
+<p>以下五篇沿用 PEXI 这个教学场景。小语料、排名和工具响应会在各篇明确标注：可用它们验证算法行为，不能把它们当成完整数据集的性能结论。</p>
+<h2 id="2-rrf-的数学原理">2. RRF 的数学原理</h2>
+<h3 id="21-为什么不直接加分">2.1 为什么不直接加分？</h3>
+<p>假设同一个 chunk 在两路得到 <code>13.2</code> 和 <code>0.82</code>。前者是 BM25 的加权词项得分，后者是余弦相似度，都不是概率。直接相加，哪一路数值范围大，哪一路自然更占优势。即使换一套同样合理的分数尺度，结果也可能变化。</p>
+<p>一种做法是用验证集校准分数，然后加权相加。更简单的起点是<strong>只看名次，不看原始分数</strong>：一路排第 1 就贡献一份第 1 名的票，不管它原来是 <code>13.2</code> 还是 <code>0.82</code>。这就是 Reciprocal Rank Fusion（RRF，倒数排名融合）。</p>
+<h3 id="22-公式和参数">2.2 公式和参数</h3>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">RRF</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><mtext> </mtext><mi>d</mi><mo>∈</mo><msub><mi>L</mi><mi>i</mi></msub></mrow></munder><mfrac><mn>1</mn><mrow><mi>c</mi><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{RRF}(d)=\sum_{i:\,d\in L_i}\frac{1}{c+r_i(d)}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">RRF</span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.7237em;vertical-align:-1.4022em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">:</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight">d</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4022em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 路已经排好序的候选列表</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></td>
+<td>待融合的候选，这里用 chunk ID 标识</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_i(d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></td>
+<td>候选在该路的名次，从 1 开始；未出现则这一项不计</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></td>
+<td>平滑常数，常以 60 作为起点，不是返回条数</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></td>
+<td>各路拿多少候选来融合，以及融合后最终保留多少条</td>
+</tr>
+</tbody>
+</table></div>
+<p>当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">c=60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span> 时，第 1 名贡献 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>61</mn></mrow><annotation encoding="application/x-tex">1/61</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/61</span></span></span></span>，第 3 名贡献 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>63</mn></mrow><annotation encoding="application/x-tex">1/63</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/63</span></span></span></span>，两者很接近。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> 越小，单路靠前的位置越值钱；<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> 越大，同一个结果被几路同时找到就越重要，路内第几名的差距相对变小。<strong>两路都没召回的候选不会凭空出现在融合结果里。</strong></p>
+<h3 id="23-手算一次-top-3">2.3 手算一次 Top-3</h3>
+<p>给上面的查询准备五个教学 chunk：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>内容</th>
+<th>是必要证据吗？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>事故摘要：<code>PEXI gateway, Apr 19 · INC-0419</code>，把服务和日期对到工单号</td>
+<td>是</td>
+</tr>
+<tr>
+<td>B</td>
+<td>处理人登记：<code>INC-0419 · Handlers: Lin and Gao</code></td>
+<td>是</td>
+</tr>
+<tr>
+<td>C</td>
+<td>PEXI 的另一次网关升级</td>
+<td>否</td>
+</tr>
+<tr>
+<td>D</td>
+<td>通用网关值班说明，提到了响应人员</td>
+<td>否</td>
+</tr>
+<tr>
+<td>E</td>
+<td>另一个服务的处理人名单</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p>假设单路的候选是 <code>BM25=[A, C, D]</code>、<code>Dense=[B, E, D]</code>。这里固定列表，只看融合这一步，不模拟实际 Embedding 服务。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>chunk</th>
+<th style="text-align:right">BM25 名次</th>
+<th style="text-align:right">Dense 名次</th>
+<th style="text-align:right">RRF 分数（约）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.016393</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.016393</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.016129</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0.031746</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.016129</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>D</code> 是两路共同犯的错，但两份票仍然让它排到最前。并列时按 ID 排，得到 <code>[D, A, B, C, E]</code>。看看第 03 课的 Recall@K：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>Top-3</th>
+<th style="text-align:right">Recall@1</th>
+<th style="text-align:right">Recall@3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25</td>
+<td>A、C、D</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>Dense</td>
+<td>B、E、D</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>RRF</td>
+<td>D、A、B</td>
+<td style="text-align:right">0.0</td>
+<td style="text-align:right">1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>找得更全，不等于第一条更好。</strong> 如果业务只展示首条，不能拿 Recall@3 的提升替它下结论。反过来，如果两段证据都必须进上下文，单看首条也会漏掉混合检索的收益。</p>
+<h2 id="3-代码解析">3. 代码解析</h2>
+<pre class="language-text"><code>离线：同一批文档 → 同一规则切块 → 稀疏索引和稠密索引
+在线：同一问题 → 两路各取 Top-M → 按 chunk ID 合并票数 → Top-K
+</code></pre>
+<h3 id="31-合并时以什么为键">3.1 合并时以什么为键？</h3>
+<p>用稳定的 <code>id</code>，不要用文本字符串，也不要直接用 <code>source_file</code>。前者会把不同文件中的同一句话误合，后者会合掉同一文档里的不同证据段落。按文档做评测时，可以在融合<strong>之后</strong>把 chunk 映射到文档并去重。</p>
+<p>同一路误返回重复 ID 时，代码只让第一次出现投票；不同路命中同一个 ID 则累加。若要返回融合分数，给它单独取名（例如 <code>rrf_score</code>），不要覆盖原始 <code>_score</code>。原始分数和各路名次适合保留在调试日志里。</p>
+<h3 id="32-最小实验只用-python-标准库">3.2 最小实验：只用 Python 标准库</h3>
+<p>下面的代码块可以独立运行。假设两路的 chunk ID 已对齐；实验不联网，也不用 API key。</p>
+<pre class="language-python"><code><span class="token keyword">from</span> collections <span class="token keyword">import</span> defaultdict
+
+
+<span class="token keyword">def</span> <span class="token function">rrf</span><span class="token punctuation">(</span>rankings<span class="token punctuation">,</span> c<span class="token operator">=</span><span class="token number">60</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> c <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string">"c 必须非负"</span><span class="token punctuation">)</span>
+    scores <span class="token operator">=</span> defaultdict<span class="token punctuation">(</span><span class="token builtin">float</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> hits <span class="token keyword">in</span> rankings<span class="token punctuation">:</span>
+        seen <span class="token operator">=</span> <span class="token builtin">set</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">for</span> hit <span class="token keyword">in</span> hits<span class="token punctuation">:</span>
+            chunk_id <span class="token operator">=</span> hit<span class="token punctuation">[</span><span class="token string">"id"</span><span class="token punctuation">]</span>
+            <span class="token keyword">if</span> chunk_id <span class="token keyword">in</span> seen<span class="token punctuation">:</span>
+                <span class="token keyword">continue</span>
+            seen<span class="token punctuation">.</span>add<span class="token punctuation">(</span>chunk_id<span class="token punctuation">)</span>
+            rank <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>seen<span class="token punctuation">)</span>
+            scores<span class="token punctuation">[</span>chunk_id<span class="token punctuation">]</span> <span class="token operator">+=</span> <span class="token number">1</span> <span class="token operator">/</span> <span class="token punctuation">(</span>c <span class="token operator">+</span> rank<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token builtin">sorted</span><span class="token punctuation">(</span>scores<span class="token punctuation">,</span> key<span class="token operator">=</span><span class="token keyword">lambda</span> chunk_id<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token operator">-</span>scores<span class="token punctuation">[</span>chunk_id<span class="token punctuation">]</span><span class="token punctuation">,</span> chunk_id<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">def</span> <span class="token function">recall</span><span class="token punctuation">(</span>ids<span class="token punctuation">,</span> gold<span class="token punctuation">,</span> k<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token builtin">len</span><span class="token punctuation">(</span><span class="token builtin">set</span><span class="token punctuation">(</span>ids<span class="token punctuation">[</span><span class="token punctuation">:</span>k<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span> gold<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token builtin">len</span><span class="token punctuation">(</span>gold<span class="token punctuation">)</span>
+
+
+bm25 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"A"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">13.2</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"C"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">11.8</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"D"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">9.8</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+dense <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"B"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">0.82</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"E"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">0.79</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token builtin">dict</span><span class="token punctuation">(</span><span class="token builtin">id</span><span class="token operator">=</span><span class="token string">"D"</span><span class="token punctuation">,</span> _score<span class="token operator">=</span><span class="token number">0.76</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+gold <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"B"</span><span class="token punctuation">}</span>
+fused <span class="token operator">=</span> rrf<span class="token punctuation">(</span><span class="token punctuation">[</span>bm25<span class="token punctuation">,</span> dense<span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">assert</span> fused <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"D"</span><span class="token punctuation">,</span> <span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"B"</span><span class="token punctuation">,</span> <span class="token string">"C"</span><span class="token punctuation">,</span> <span class="token string">"E"</span><span class="token punctuation">]</span>
+<span class="token keyword">assert</span> rrf<span class="token punctuation">(</span><span class="token punctuation">[</span>bm25<span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"C"</span><span class="token punctuation">,</span> <span class="token string">"D"</span><span class="token punctuation">]</span>
+<span class="token keyword">assert</span> rrf<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span>bm25<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token operator">*</span>bm25<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">[</span><span class="token string">"A"</span><span class="token punctuation">,</span> <span class="token string">"C"</span><span class="token punctuation">,</span> <span class="token string">"D"</span><span class="token punctuation">]</span>
+<span class="token keyword">for</span> name<span class="token punctuation">,</span> ids <span class="token keyword">in</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token string">"BM25"</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>x<span class="token punctuation">[</span><span class="token string">"id"</span><span class="token punctuation">]</span> <span class="token keyword">for</span> x <span class="token keyword">in</span> bm25<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                  <span class="token punctuation">(</span><span class="token string">"Dense"</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>x<span class="token punctuation">[</span><span class="token string">"id"</span><span class="token punctuation">]</span> <span class="token keyword">for</span> x <span class="token keyword">in</span> dense<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token string">"RRF"</span><span class="token punctuation">,</span> fused<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> <span class="token string">","</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span>ids<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> recall<span class="token punctuation">(</span>ids<span class="token punctuation">,</span> gold<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> recall<span class="token punctuation">(</span>ids<span class="token punctuation">,</span> gold<span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+<pre class="language-text"><code>BM25 A,C,D 0.5 0.5
+Dense B,E,D 0.5 0.5
+RRF D,A,B 0.0 1.0
+</code></pre>
+<p>如果把两路都截在第 2 名再融合，<code>D</code> 就不会投票，Top-3 变成 <code>A、B、C</code>。这<strong>不是</strong>选小 <code>M</code> 就一定好：如果必要证据原本在第 3 名，同样的截断也会丢掉它。<code>M</code> 和最终 <code>K</code> 应独立测量。</p>
+<h3 id="33-接到-entlore-的哪一层">3.3 接到 EntLORE 的哪一层？</h3>
+<ul>
+<li><code>src/baselines/bm25.py</code> 的 <code>BM25Index.retrieve(question, top_k=M)</code> 返回含 <code>id</code>、<code>source_file</code> 和 <code>_score</code> 的 chunk。</li>
+<li><code>src/baselines/rag.py</code> 的 <code>VectorIndex.retrieve(question, top_k=M)</code> 返回相同形状的记录，<code>_score</code> 是归一化向量的点积。</li>
+<li>两个 baseline 构建时都用 <code>rag.py</code> 里的 <code>_chunk_doc</code>。要合并 ID，仍须确认语料快照、切块配置和 ID 生成规则一致。两个索引目录都有 <code>chunks.jsonl</code>，不代表它们就是同一批块。</li>
+</ul>
+<p>示例函数返回的是 ID 列表。接入时，把两路 <code>retrieve</code> 的结果传给 <code>rrf</code>，用查找表把前 <code>K</code> 个 ID 还原成 chunk 即可，不必调用两个 baseline 各自的 <code>answer()</code>。Dense 路需要已构建的向量索引，并用与索引配对的模型为查询生成向量；前面的离线实验不依赖这一步。</p>
+<h2 id="4-优缺点与适用场景">4. 优缺点与适用场景</h2>
+<p><strong>适合</strong>：同一个库既有专名和编号，又有大量自然语言改写；两路在同一评测集上确实能捞到对方遗漏的证据。RRF 对原始分数的量纲不敏感，容易作为第一版方案。</p>
+<p><strong>代价和边界</strong>：要维护两套检索数据，在线多一步向量化和合并。强路的高置信度优势可能被名次制抹平，共同噪声也可能被抬高。若某一路无结果，可以保留另一路；若某一路服务超时，要把降级记录下来，别与正常双路混在一起评测。</p>
+<p><strong>怎么判断有用</strong>：固定问题、语料、切块、最终 <code>K</code> 和 gold evidence 口径，比较单路与融合的证据覆盖、首条位置和检索耗时；再按专名题、语义改写题分开看。优先检查两件事：必要证据在不在两路候选并集里，以及在并集里却没进入最终 Top-K 的是哪些。</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Cormack, G. V., Clarke, C. L. A., &amp; Büttcher, S. (2009). <a href="https://doi.org/10.1145/1571941.1572114">Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods</a>.</li>
+</ol>
+      </div>
+      <footer class="post-end">
+        <a class="back-link" href="../">← <span class="en">All blogs</span><span class="zh">全部博客</span></a>
+        <span><span class="en">RAG</span><span class="zh">RAG</span></span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="mountain-footer" id="vision" aria-labelledby="vision-heading">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="../../images/experience/background-960.webp 960w, ../../images/experience/background-1440.webp 1440w, ../../images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="../../images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <canvas class="vision-planet" width="184" height="184" aria-hidden="true"></canvas>
+        <h2 id="vision-heading">Toward Human-Like AI</h2>
+        <p class="mountain-sub">Language is the world.</p>
+        <p class="vision-contact">
+          <span>Runze Jiang · <span lang="zh">姜润泽</span></span>
+          <a href="mailto:keith.jiang10@gmail.com">keith.jiang10@gmail.com</a>
+        </p>
+        <p class="mountain-footnote">
+          <span>Last updated <!-- LAST_UPDATED_START -->December 15, 2026<!-- LAST_UPDATED_END --></span>
+          <span class="mountain-template">Template by <a href="https://github.com/w-r-s/w-r-s.github.io">w-r-s</a></span>
+        </p>
+      </div>
+    </div>
+    <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </footer>
+  <script src="../../assets/vision.js?v=1"></script>
+</body>
+</html>

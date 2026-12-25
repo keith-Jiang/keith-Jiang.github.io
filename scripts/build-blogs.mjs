@@ -187,7 +187,7 @@ archive = replaceSection(archive, 'YEARS', [...new Set(posts.filter(post => post
 archive = replaceSection(archive, 'POSTS', posts.flatMap(post => [
   `<li data-tags="${post.tag}" data-year="${post.date?.slice(0, 4) ?? ''}" data-author="Runze Jiang 姜润泽">`,
   '  <div>',
-  `    <h2><a href="${post.slug}/">${bilingual(post.title)}</a></h2>`,
+  `    <h2><a href="${post.slug}/">${bilingual(post.title)}</a> <span class="entry-tag">${escape(topics[post.tag][0])}</span></h2>`,
   ...(post.summary ? [`    ${summary(post.summary, 'entry-summary')}`] : []),
   `    <p class="entry-meta">${[duration(readingTimes.get(post.slug)), dateLabel(post.date)].filter(Boolean).join(' <span aria-hidden="true">·</span> ')}</p>`,
   '  </div>',
